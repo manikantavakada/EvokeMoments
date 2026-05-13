@@ -25,6 +25,7 @@ const faqs = [
 
 export default function FAQAndCTA() {
   const [openIdx, setOpenIdx] = useState(null);
+  const signupUrl = '#/auth/signup';
 
   return (
     <>
@@ -71,12 +72,12 @@ export default function FAQAndCTA() {
               to deliver wedding photos instantly after the celebration.
             </p>
             <div className="cta-actions">
-              <button className="btn btn-lg" style={{ background: '#fff', color: '#8B6914', fontWeight: 700 }}>
+              <a href={signupUrl} className="btn btn-lg" style={{ background: '#fff', color: '#8B6914', fontWeight: 700 }}>
                 Create Your Event Free
-              </button>
-              <button className="btn btn-lg btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.5)' }}>
+              </a>
+              <a href={signupUrl} className="btn btn-lg btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.5)' }}>
                 Talk to Our Team
-              </button>
+              </a>
             </div>
             <p className="cta-note">No credit card required · Free 14-day trial · Cancel anytime</p>
           </div>

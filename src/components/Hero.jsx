@@ -80,8 +80,8 @@ export default function Hero() {
           to every guest the moment they scan a QR code. No sorting. No searching. Just memories.
         </p>
         <div ref={refs.ac} className="hero-actions vis-fade">
-          <button className="hero-btn-p">Start Free Trial</button>
-          <button className="btn-o">Watch Demo</button>
+          <a href="#/auth/signup" className="hero-btn-p">Start Free Trial</a>
+          <a href="#pricing" className="btn-o">View Pricing</a>
         </div>
       </div>
 

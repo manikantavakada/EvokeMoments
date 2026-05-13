@@ -51,7 +51,7 @@ export default function Pricing() {
               <ul className="feat-list">
                 {plan.features.map(f => <li key={f} className="feat-item">{f}</li>)}
               </ul>
-              <button className={plan.ctaCls}>{plan.cta}</button>
+              <a href="#/auth/signup" className={plan.ctaCls}>{plan.cta}</a>
             </div>
           ))}
         </div>

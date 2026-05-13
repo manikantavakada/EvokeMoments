@@ -17,8 +17,8 @@ export default function Navbar() {
             {links.map(l => <a key={l.label} href={l.href} className="nav-link">{l.label}</a>)}
           </div>
           <div className="nav-actions">
-            <button className="btn-ghost">Sign In</button>
-            <button className="btn-p">Get Started</button>
+            <a href="#/auth/login" className="btn-ghost">Sign In</a>
+            <a href="#/auth/signup" className="btn-p">Get Started</a>
             <button className="nav-hamburger" onClick={() => setMenuOpen(o => !o)} aria-label="Menu">
               {menuOpen ? '✕' : '☰'}
             </button>
@@ -27,7 +27,8 @@ export default function Navbar() {
       </nav>
       <div className={`mobile-menu-panel${menuOpen ? ' open' : ''}`}>
         {links.map(l => <a key={l.label} href={l.href} className="nav-link" onClick={() => setMenuOpen(false)}>{l.label}</a>)}
-        <button className="btn-p" onClick={() => setMenuOpen(false)}>Get Started</button>
+        <a href="#/auth/login" className="btn-ghost" onClick={() => setMenuOpen(false)}>Sign In</a>
+        <a href="#/auth/signup" className="btn-p" onClick={() => setMenuOpen(false)}>Get Started</a>
       </div>
     </>
   );
