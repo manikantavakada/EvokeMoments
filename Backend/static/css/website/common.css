@@ -1,0 +1,100 @@
+/* ================= COMMON CSS VARIABLES ================= */
+:root {
+    --primary: #9333ea;
+    --primary-light: #e9d5ff;
+    --primary-dark: #6b21a8;
+    --secondary: #f59e0b;
+    --bg-main: #ffffff;
+    --bg-secondary: #f9fafb;
+    --bg-tertiary: #f3f4f6;
+    --text-main: #111827;
+    --text-secondary: #6b7280;
+    --text-tertiary: #9ca3af;
+    --border-color: #e5e7eb;
+    --success: #10b981;
+    --error: #ef4444;
+}
+
+/* ================= GLOBAL COMMON ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ================= NAVBAR COMMON ================= */
+.navbar-common {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-common.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.brand-text-common {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.3px;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+    min-height: calc(100vh - 140px);
+}
+
+/* ================= FOOTER COMMON ================= */
+.footer-common {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.footer-common a {
+    transition: color 0.3s ease;
+}
+
+.footer-common a:hover {
+    color: var(--primary);
+}
+
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+    .navbar-collapse {
+        margin-top: 1rem;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+    }
+}
+
+/* ================= UTILITY ================= */
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}

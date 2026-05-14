@@ -1,0 +1,446 @@
+{% extends 'base/sidemenu_layout.html' %}
+
+{% load static %}
+
+{% block menu_vendor_css %}
+<link href="/static/css/vendors/bootstrap-datepicker.css" rel="stylesheet" type="text/css" />
+<link href="{% static 'css/vendors/daterangepicker.css' %}" rel="stylesheet" type="text/css">
+{% endblock %}
+
+{% block menu_css %}
+<link href="{% static 'css/admin/dashboard.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block menu_content %}
+
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="row page-header pageHeaderContainer">
+        <div class="col-md-8">
+            <h5 class="page_heading">Main Admin Dashboard</h5>
+        </div>
+        <div class="col-md-4">
+            <div id="reportrange" class="rangePickerDiv">
+                <i class="fa fa-calendar"></i>
+                <span></span>
+                <i class="fa fa-caret-down"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Stats Grid -->
+    <div class="responsive-wrapper">
+        <div class="content">
+            <div class="content-main">
+                
+                <!-- Primary Metrics -->
+                <div class="card-grid">
+                    <!-- Tenants -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-building"></i></span>
+                                <h3>Tenants</h3>
+                            </div>
+                            <label>
+                                <h3><span class="tenants_count">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Total registered tenant organizations</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="/mainadmin/accounts/">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Domains -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-globe"></i></span>
+                                <h3>Domains</h3>
+                            </div>
+                            <label>
+                                <h3><span class="domains_count">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Active domains configured in system</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="/mainadmin/domains/">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Global Users -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-users"></i></span>
+                                <h3>Global Users</h3>
+                            </div>
+                            <label>
+                                <h3><span class="global_users_count">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>All users registered in public schema</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="/mainadmin/users/">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Admin Users -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-user-shield"></i></span>
+                                <h3>Admin Users</h3>
+                            </div>
+                            <label>
+                                <h3><span class="admin_users_count">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Total admin users across all tenants</p>
+                            <small>Avg per tenant: <span class="avg_admin_per_tenant">0</span></small>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#">View details</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Packages Section -->
+                <div class="section-header">
+                    <h4>Packages & Subscriptions</h4>
+                </div>
+                <div class="card-grid">
+                    <!-- Total Packages -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-box"></i></span>
+                                <h3>Total Packages</h3>
+                            </div>
+                            <label>
+                                <h3><span class="packages_total">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Available subscription packages</p>
+                            <small>Active: <span class="packages_active">0</span></small>
+                        </div>
+                        <div class="card-footer">
+                            <a href="/mainadmin/packages/">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Active Subscriptions -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-check-circle"></i></span>
+                                <h3>Active Subscriptions</h3>
+                            </div>
+                            <label>
+                                <h3><span class="subscriptions_active">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Currently active subscriptions</p>
+                            <small>Total: <span class="subscriptions_total">0</span></small>
+                        </div>
+                        <div class="card-footer">
+                            <a href="/mainadmin/subscriptions/">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Expired Subscriptions -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-times-circle"></i></span>
+                                <h3>Expired</h3>
+                            </div>
+                            <label>
+                                <h3><span class="subscriptions_expired">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Expired subscriptions</p>
+                            <small>Cancelled: <span class="subscriptions_cancelled">0</span></small>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Scheduled Subscriptions -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-clock"></i></span>
+                                <h3>Scheduled</h3>
+                            </div>
+                            <label>
+                                <h3><span class="subscriptions_scheduled">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Upcoming scheduled subscriptions</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#">View details</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Signups & Leads Section -->
+                <div class="section-header">
+                    <h4>Signups & Leads</h4>
+                </div>
+                <div class="card-grid">
+                    <!-- Total Signups -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-user-plus"></i></span>
+                                <h3>Total Signups</h3>
+                            </div>
+                            <label>
+                                <h3><span class="signups_total">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>All signup requests received</p>
+                            <small>Conversion: <span class="conversion_rate">0</span>%</small>
+                        </div>
+                        <div class="card-footer">
+                            <a href="/mainadmin/signups/">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Active Signups -->
+                    <article class="card card-success">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-check"></i></span>
+                                <h3>Activated</h3>
+                            </div>
+                            <label>
+                                <h3><span class="signups_active">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Successfully activated tenants</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Pending Signups -->
+                    <article class="card card-warning">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-hourglass-half"></i></span>
+                                <h3>Pending</h3>
+                            </div>
+                            <label>
+                                <h3><span class="signups_pending">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Payment pending + Initiated</p>
+                            <small>Initiated: <span class="signups_initiated">0</span></small>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Failed Signups -->
+                    <article class="card card-danger">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-exclamation-triangle"></i></span>
+                                <h3>Failed/Expired</h3>
+                            </div>
+                            <label>
+                                <h3><span class="signups_failed">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Failed and expired signups</p>
+                            <small>Expired: <span class="signups_expired">0</span></small>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#">View details</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Payments & Revenue Section -->
+                <div class="section-header">
+                    <h4>Payments & Revenue</h4>
+                </div>
+                <div class="card-grid">
+                    <!-- Total Revenue -->
+                    <article class="card card-primary">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-dollar-sign"></i></span>
+                                <h3>Total Revenue</h3>
+                            </div>
+                            <label>
+                                <h3>₹<span class="total_revenue">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Total successful payments received</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="/mainadmin/payments/">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Successful Payments -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-check-circle"></i></span>
+                                <h3>Successful</h3>
+                            </div>
+                            <label>
+                                <h3><span class="payments_successful">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Successfully completed payments</p>
+                            <small>Total: <span class="payments_total">0</span></small>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Failed Payments -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-times-circle"></i></span>
+                                <h3>Failed</h3>
+                            </div>
+                            <label>
+                                <h3><span class="payments_failed">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Failed payment attempts</p>
+                            <small>Pending: <span class="payments_pending">0</span></small>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Refunded Payments -->
+                    <!-- <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-undo"></i></span>
+                                <h3>Refunded</h3>
+                            </div>
+                            <label>
+                                <h3><span class="payments_refunded">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Refunded transactions</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#">View details</a>
+                        </div>
+                    </article> -->
+                </div>
+
+                <!-- Package Popularity Chart -->
+                <div class="section-header">
+                    <h4>Top Packages by Subscriptions</h4>
+                </div>
+                <div class="chart-container">
+                    <canvas id="packagePopularityChart"></canvas>
+                </div>
+
+                <!-- Revenue by Gateway Chart -->
+                <div class="section-header">
+                    <h4>Revenue by Payment Gateway</h4>
+                </div>
+                <div class="chart-container">
+                    <canvas id="gatewayRevenueChart"></canvas>
+                </div>
+
+                <!-- System Info -->
+                <div class="section-header">
+                    <h4>System Configuration</h4>
+                </div>
+                <div class="card-grid">
+                    <!-- Payment Gateways -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-credit-card"></i></span>
+                                <h3>Payment Gateways</h3>
+                            </div>
+                            <label>
+                                <h3><span class="active_gateways">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Active payment gateway configurations</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#">View details</a>
+                        </div>
+                    </article>
+
+                    <!-- Bank Accounts -->
+                    <article class="card">
+                        <div class="card-header">
+                            <div>
+                                <span><i class="fa fa-university"></i></span>
+                                <h3>Bank Accounts</h3>
+                            </div>
+                            <label>
+                                <h3><span class="active_bank_accounts">0</span></h3>
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <p>Active bank accounts configured</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#">View details</a>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block menu_vendor_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block menu_scripts %}
+<script src="{% static 'js/mainadmin/dashboard.js' %}"></script>
+{% endblock %}

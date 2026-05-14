@@ -1,0 +1,24 @@
+{% extends 'public/userlogin_base.html' %}
+
+{% load static %}
+{% block css %}
+<link href="{% static 'css/public/google_callback.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+
+<div class="loading">
+    <p>Please wait</p>
+    <span><i></i><i></i></span>
+</div>
+
+
+<script>
+  var pageData = {{ result| safe }};
+</script>
+
+{% endblock %}
+
+{% block scripts %}
+<script type="text/javascript" src="{% static 'js/public/google_callback.js' %}"></script>
+{% endblock %}

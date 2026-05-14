@@ -1,0 +1,168 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}Verify Email - EvomomentsFrame{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/website/email-verify.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <div class="email-verify-wrapper">
+        <div class="container-email-verify">
+            <!-- Left: Info -->
+            <div class="verify-sidebar">
+                <!-- Progress Steps -->
+                <div class="progress-container-ev">
+                    <h6 class="progress-title-ev">Step 1 of 4</h6>
+                    
+                    <div class="progress-steps-ev">
+                        <div class="progress-step-ev active">
+                            <div class="step-circle-ev">
+                                <span>1</span>
+                            </div>
+                            <span class="step-label-ev">Email</span>
+                        </div>
+
+                        <div class="progress-step-ev">
+                            <div class="step-circle-ev">
+                                <span>2</span>
+                            </div>
+                            <span class="step-label-ev">Package</span>
+                        </div>
+
+                        <div class="progress-step-ev">
+                            <div class="step-circle-ev">
+                                <span>3</span>
+                            </div>
+                            <span class="step-label-ev">Signup</span>
+                        </div>
+
+                        <div class="progress-step-ev">
+                            <div class="step-circle-ev">
+                                <span>4</span>
+                            </div>
+                            <span class="step-label-ev">Payment</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar-container-ev">
+                        <div class="progress-bar-fill-ev" style="width: 25%"></div>
+                    </div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="info-card-ev">
+                    <div class="info-icon-ev">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                    <h6>Secure Process</h6>
+                    <p>We'll verify your email and send you a 6-digit OTP code to get started.</p>
+                </div>
+            </div>
+
+            <!-- Right: Form -->
+            <div class="verify-form-section">
+                <!-- STAGE 1: EMAIL CHECK -->
+                <div class="verify-stage" id="stage-email">
+                    <div class="form-header-ev">
+                        <h2 class="form-title-ev">Get Started</h2>
+                        <p class="form-subtitle-ev">Enter your email address</p>
+                    </div>
+
+                    <form id="emailForm" class="verify-form">
+                        <!-- Email Field -->
+                        <div class="form-group form-group-ev">
+                            <label for="email" class="form-label-ev">
+                                Email Address
+                                <span class="required-ev">*</span>
+                            </label>
+                            <div class="input-wrapper-ev">
+                                <i class="bi bi-envelope form-icon-ev"></i>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    class="form-control-ev" 
+                                    placeholder="you@company.com"
+                                    required
+                                >
+                                <span class="field-feedback-ev"></span>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-verify-primary btn-lg w-100 rounded-3 mt-4">
+                            <span class="btn-text-ev">Continue</span>
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+
+                        <!-- Back Link -->
+                        <div class="text-center mt-4">
+                            <a href="/mainadmin/landing/" class="link-back-ev">Back to Plans</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- STAGE 2: OTP (UNIFIED) -->
+                <div class="verify-stage" id="stage-otp" style="display: none;">
+                    <div class="form-header-ev">
+                        <h2 class="form-title-ev">Check Your Email</h2>
+                        <p class="form-subtitle-ev">We've sent a 6-digit code to <span id="displayEmail" class="email-highlight">-</span></p>
+                    </div>
+
+                    <form id="otpForm" class="verify-form">
+                        <!-- OTP Field -->
+                        <div class="form-group form-group-ev">
+                            <label for="otp" class="form-label-ev">
+                                Enter OTP Code
+                                <span class="required-ev">*</span>
+                            </label>
+                            <div class="input-wrapper-ev">
+                                <i class="bi bi-shield-check form-icon-ev"></i>
+                                <input 
+                                    type="text" 
+                                    id="otp" 
+                                    name="otp" 
+                                    class="form-control-ev otp-input" 
+                                    placeholder="000000"
+                                    maxlength="6"
+                                    inputmode="numeric"
+                                    pattern="[0-9]{6}"
+                                    required
+                                >
+                                <span class="field-feedback-ev"></span>
+                            </div>
+                            <small class="otp-timer-ev" id="otpTimer"></small>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-verify-primary btn-lg w-100 rounded-3 mt-4">
+                            <span class="btn-text-ev">Verify OTP</span>
+                            <span class="btn-loader-ev" style="display: none;">
+                                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                Verifying...
+                            </span>
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+
+                        <!-- Resend Link -->
+                        <div class="text-center mt-4">
+                            <p class="resend-text-ev">Didn't receive the code? 
+                                <button type="button" class="link-resend-ev" id="resendBtn" onclick="resendOtp()">Resend</button>
+                                <span class="resend-cooldown-ev" id="resendCooldown"></span>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/website/email-verify.js' %}"></script>
+{% endblock %}

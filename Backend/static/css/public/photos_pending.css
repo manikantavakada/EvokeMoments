@@ -1,0 +1,188 @@
+/* =====================================================
+   VIEWPORT
+===================================================== */
+
+.pending-viewport {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+
+  background:
+    radial-gradient(
+      900px 450px at top center,
+      rgba(212,169,60,0.18),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      #f6f1eb 0%,
+      #efe7dc 100%
+    );
+}
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.pending-card {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+  padding: 40px 32px 36px;
+
+  background: #fffaf3;
+  border-radius: 26px;
+  text-align: center;
+
+  border: 1px solid rgba(0,0,0,0.06);
+
+  box-shadow:
+    0 32px 60px rgba(0,0,0,0.18),
+    0 10px 20px rgba(0,0,0,0.08);
+
+  animation: cardFadeUp 0.7s ease both;
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   FLOATING PHOTOS ANIMATION
+===================================================== */
+
+.floating-photos {
+  position: relative;
+  height: 120px;
+  margin-bottom: 18px;
+}
+
+.photo {
+  position: absolute;
+  width: 64px;
+  height: 44px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.1);
+
+  box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+  opacity: 0.95;
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 4px;
+  background: linear-gradient(
+    135deg,
+    #d6c3a3,
+    #f1e5d2
+  );
+}
+
+/* Individual motion */
+.p1 {
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  animation: float1 4s ease-in-out infinite;
+}
+
+.p2 {
+  left: 30%;
+  top: 20px;
+  transform: rotate(6deg);
+  animation: float2 5s ease-in-out infinite;
+}
+
+.p3 {
+  right: 28%;
+  top: 28px;
+  transform: rotate(-8deg);
+  animation: float3 4.5s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%,100% { transform: translate(-50%,0) rotate(-4deg); }
+  50% { transform: translate(-50%,-10px) rotate(-2deg); }
+}
+
+@keyframes float2 {
+  0%,100% { transform: translateY(0) rotate(6deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+@keyframes float3 {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-14px) rotate(-6deg); }
+}
+
+/* =====================================================
+   TEXT
+===================================================== */
+
+.pending-card h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #2b2623;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #6f625c;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+/* =====================================================
+   NOTIFY HINT
+===================================================== */
+
+.notify-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 13px;
+  color: #6b8e4e;
+
+  padding: 8px 14px;
+  border-radius: 14px;
+
+  background: rgba(107,142,78,0.12);
+  margin-bottom: 26px;
+}
+
+.notify-hint i {
+  font-size: 16px;
+}
+
+/* =====================================================
+   ACTION
+===================================================== */
+
+.back-btn {
+  border-radius: 16px;
+  font-size: 14px;
+  padding: 10px 18px;
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+  .pending-card {
+    padding: 34px 26px 30px;
+  }
+}

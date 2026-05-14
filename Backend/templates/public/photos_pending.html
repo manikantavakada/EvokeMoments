@@ -1,0 +1,46 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}Photos Pending | EvomomentsFrame{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/public/photos_pending.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="pending-viewport">
+
+  <div class="pending-card">
+
+    <!-- Floating animation -->
+    <div class="floating-photos">
+      <span class="photo p1"></span>
+      <span class="photo p2"></span>
+      <span class="photo p3"></span>
+    </div>
+
+    <!-- Main content -->
+    <h1>Photos are on the way</h1>
+
+    <p class="subtitle">
+      The event photos are yet to be uploaded.<br>
+      Once they’re ready, we’ll notify you via email.
+    </p>
+
+    <!-- Email hint -->
+    <div class="notify-hint">
+      <i class="bi bi-envelope"></i>
+      Sit back — we’ll take care of it ✨
+    </div>
+
+    <!-- Action -->
+    <a href="/eventuser/attendedevents/" class="btn btn-outline-secondary back-btn">
+      ← Back to events
+    </a>
+
+  </div>
+
+</section>
+
+{% endblock %}

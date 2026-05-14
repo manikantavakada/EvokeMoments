@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {% block title %}
+  <title>Evomoments Frame</title>
+  {% endblock %}
+  
+  <link rel="shortcut icon" type="image/png" href="{% static 'images/common/image.png' %}?v=1.0.3" />
+
+  <link href="{% static 'css/vendors/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/vendors/jquery-ui.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/vendors/jquery.dataTables.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/vendors/fontawesome/all.css' %}" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/vendors/modal-loading.css' %}">
+  <link rel="stylesheet" href="{% static 'css/vendors/modal-loading-animate.css' %}">
+  <link rel="stylesheet" href="{% static 'css/vendors/tempusdominus-bootstrap-4.min.css' %}">
+
+  {% block vendor_css %}{% endblock %}
+  <link href="{% static 'css/common/commonStyle.css' %}" rel="stylesheet">
+   
+  {% block css %}{% endblock %}
+  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+</head>
+
+<body>
+
+  <!-- START OF CONTENT AREA -->
+  {% block content %}{% endblock %}
+  <!-- END OF CONTENT AREA -->
+
+
+  <!-- Status Dialogs Starting -->
+  <div id="successmodal" class="modal customModal">
+    <div class="modal-dialog modal-content modal-lg">
+      <div class="row modalStatusHeader">
+        <div class="col-auto modalStatusIconHeader">
+          <div class="icon-box"> <i class="fa fa-check" style="font-size: 30px; margin: 7px;"></i></div>
+        </div>
+        <div class="col d-flex">
+          <h6 class="m-auto w-100 successmassagetext"></h6>
+          <a class="modal-close right-modal-close" data-dismiss="modal"><i class="fa fa-times"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="errormodal" class="modal customModal">
+    <div class="modal-dialog modal-content modal-lg">
+      <div class="row modalStatusHeader">
+        <div class="col-auto modalStatusIconHeader">
+          <div class="icon-box"> <i class="fa fa-exclamation-triangle"></i></div>
+        </div>
+        <div class="col d-flex">
+          <h6 class="m-auto w-100 errormassagetext"></h6>
+          <a class="modal-close right-modal-close" data-dismiss="modal"><i class="fa fa-times"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Status Dialogs Ending -->
+
+  <!-- Conformation Dialogs Starting -->
+  <div id="conformationmodal" class="modal customModal" data-keyboard="false" data-backdrop="static">
+    <div class="modal-dialog modal-content modal-lg">
+      <div class="row modalStatusHeader">
+        <div class="col-auto modalStatusIconHeader">
+          <div class="icon-box"> <i class="fa fa-info" style="font-size: 24px; margin: 7px;"></i></div>
+        </div>
+        <div class="col d-flex">
+          <div class="row w-100">
+            <div class="col-12 d-flex mt-4 mb-2">
+              <h6 class="m-auto w-100 conformationmassagetext"></h6>
+            </div>
+            <div class="col-12 mb-1">
+              <button class="btn btn-success conformation_btn_yes" data-dismiss="modal">Yes</button>
+              <button class="btn btn-danger conformation_btn_no" data-dismiss="modal">No</button>
+            </div>
+          </div>
+          <a class="modal-close right-modal-close" data-dismiss="modal"><i class="fa fa-times"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Conformation Dialogs Ending -->
+
+
+  <script src="{% static 'js/vendors/jquery-3.3.1.min.js' %}"></script>
+  <script src="{% static 'js/vendors/jquery-ui.min.js' %}"></script>
+  <script src="{% static 'js/vendors/popper.min.js' %}"></script>
+  <script src="{% static 'js/vendors/bootstrap.min.js' %}"></script>
+  <script src="{% static 'js/vendors/bootstrap-confirmation.js' %}" type="text/javascript"></script>
+  <script src="{% static 'js/vendors/jquery.dataTables.min.js' %}"></script>
+  <script src="{% static 'js/vendors/moment.min.js' %}"></script>
+  <script src="{% static 'js/vendors/jquery.sha1.js' %}"></script>
+  <script src="{% static 'js/vendors/JSEcrypt.js' %}"></script>
+  <script src="{% static 'js/vendors/modal-loading.js' %}"></script>
+  <script src="{% static 'js/vendors/bootstrap-datepicker.js' %}" type="text/javascript"></script>
+  <script src="{% static 'js/vendors/daterangepicker.min.js' %}" type="text/javascript"></script>
+
+  <!-- Excel Download   Plugin-->
+  <script src="{% static 'js/vendors/xlsx.full.min.js' %}" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="{% static 'js/vendors/tempusdominus-bootstrap-4.min.js' %}" type="text/javascript"></script>
+  
+  <script src="https://use.fontawesome.com/d5b0b94ef8.js"></script>
+  {% block vendor_scripts %}{% endblock %}
+
+  <!-- block for JS added on pages on demand -->
+  <script src="{% static 'js/public/commonScript.js' %}?v=6.0.23"></script>
+  
+  {% block scripts %}{% endblock %}
+  <!-- block for JS added on pages on demand -->
+
+</body>
+
+</html>
+

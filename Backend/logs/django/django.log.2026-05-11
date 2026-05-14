@@ -1,0 +1,258 @@
+[2026-05-11 05:19:21,218] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:22:50,004] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:23:59,380] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:24:27,960] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:28:56,137] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:32:08,273] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:32:59,712] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:32:59,733] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:33:03,828] WARNING django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 404 7307
+[2026-05-11 05:35:14,364] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:35:17,881] WARNING django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 404 7307
+[2026-05-11 05:35:18,679] WARNING django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 404 7307
+[2026-05-11 05:35:21,348] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:35:21,368] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:35:30,781] WARNING django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 404 7307
+[2026-05-11 05:36:03,737] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:36:03,792] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:37:14,935] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:37:27,919] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:37:27,920] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:37:53,940] WARNING django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 404 7307
+[2026-05-11 05:39:05,402] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/urls.py changed, reloading.
+[2026-05-11 05:39:06,713] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:39:40,851] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:39:40,892] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:39:46,857] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:39:52,772] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:39:52,809] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:40:03,125] WARNING django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 404 7307
+[2026-05-11 05:42:40,947] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:42:47,308] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:42:47,308] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:42:49,234] WARNING django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 404 7307
+[2026-05-11 05:43:16,806] WARNING django.server "GET /api/v1/backendadmin/login/ HTTP/1.1" 404 7307
+[2026-05-11 05:43:16,889] WARNING django.server "GET /api/v1/backendadmin/login/fonts/Oswald-Regular.ttf HTTP/1.1" 404 7307
+[2026-05-11 05:43:31,030] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:43:31,173] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:43:36,189] WARNING django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 404 7307
+[2026-05-11 05:44:18,479] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/urls.py changed, reloading.
+[2026-05-11 05:44:19,408] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:47:16,685] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:47:16,703] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 05:52:50,116] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/public/views.py changed, reloading.
+[2026-05-11 05:52:51,436] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:53:03,348] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/public/services.py changed, reloading.
+[2026-05-11 05:53:04,181] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:53:13,482] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/urls.py changed, reloading.
+[2026-05-11 05:53:14,525] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 05:53:58,091] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 06:00:40,699] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 06:00:40,738] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 06:00:43,339] WARNING django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 404 7307
+[2026-05-11 06:01:38,879] WARNING django.server "GET /api/v1/backendadmin/login/ HTTP/1.1" 404 7307
+[2026-05-11 06:01:38,970] WARNING django.server "GET /api/v1/backendadmin/login/fonts/Oswald-Regular.ttf HTTP/1.1" 404 7307
+[2026-05-11 06:02:57,783] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 06:02:57,820] WARNING django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 404 7307
+[2026-05-11 06:05:38,045] ERROR django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 500 145
+[2026-05-11 06:05:38,088] ERROR django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 500 145
+[2026-05-11 06:05:43,923] INFO django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 200 242
+[2026-05-11 06:05:43,993] WARNING django.server "GET /api/v1/dashboard/get-dashboard-counts/ HTTP/1.1" 403 58
+[2026-05-11 06:05:44,037] WARNING django.server "GET /api/v1/dashboard/get-dashboard-counts/ HTTP/1.1" 403 58
+[2026-05-11 06:05:53,576] WARNING django.server "POST /api/v1/tanents/accounts_tabledata/ HTTP/1.1" 403 58
+[2026-05-11 06:05:53,576] WARNING django.server "POST /api/v1/tanents/accounts_tabledata/ HTTP/1.1" 403 58
+[2026-05-11 06:06:00,472] WARNING django.server "POST /api/v1/packages/packages-table-data/ HTTP/1.1" 403 58
+[2026-05-11 06:06:00,472] WARNING django.server "POST /api/v1/packages/packages-table-data/ HTTP/1.1" 403 58
+[2026-05-11 06:06:15,372] WARNING django.server "POST /api/v1/packages/tanent-signup-leads-table-data/ HTTP/1.1" 403 58
+[2026-05-11 06:06:15,372] WARNING django.server "POST /api/v1/packages/tanent-signup-leads-table-data/ HTTP/1.1" 403 58
+[2026-05-11 06:06:16,584] WARNING django.server "POST /api/v1/adminusers/main-admin-users/ HTTP/1.1" 403 58
+[2026-05-11 06:06:16,586] WARNING django.server "POST /api/v1/adminusers/main-admin-users/ HTTP/1.1" 403 58
+[2026-05-11 06:06:50,395] ERROR django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 500 145
+[2026-05-11 06:06:50,438] ERROR django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 500 145
+[2026-05-11 06:06:57,902] INFO django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 200 242
+[2026-05-11 06:06:57,957] WARNING django.server "GET /api/v1/dashboard/get-dashboard-counts/ HTTP/1.1" 403 58
+[2026-05-11 06:06:57,988] WARNING django.server "GET /api/v1/dashboard/get-dashboard-counts/ HTTP/1.1" 403 58
+[2026-05-11 06:09:58,032] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/urls_public.py changed, reloading.
+[2026-05-11 06:09:59,096] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 06:10:08,957] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/apps/dashboard/urls.py changed, reloading.
+[2026-05-11 06:10:09,900] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 06:10:49,116] INFO django.server "POST /api/v1/backendadmin/logout/ HTTP/1.1" 200 52
+[2026-05-11 06:10:51,028] INFO django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 200 242
+[2026-05-11 06:10:51,078] WARNING django.server "GET /api/v1/dashboard/get-dashboard-counts/ HTTP/1.1" 403 58
+[2026-05-11 06:10:51,105] WARNING django.server "GET /api/v1/dashboard/get-dashboard-counts/ HTTP/1.1" 403 58
+[2026-05-11 06:11:21,129] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 302 0
+[2026-05-11 06:13:53,095] INFO django.server "GET / HTTP/1.1" 302 0
+[2026-05-11 06:13:53,126] INFO django.server "GET /clientadmin/accounts HTTP/1.1" 302 0
+[2026-05-11 06:23:36,070] ERROR django.server "POST /api/v1/frontendpackages/send-otp/ HTTP/1.1" 500 48
+[2026-05-11 06:27:50,500] ERROR django.server "POST /api/v1/frontendpackages/send-otp/ HTTP/1.1" 500 48
+[2026-05-11 06:28:02,657] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 06:28:06,809] ERROR django.server "POST /api/v1/frontendpackages/send-otp/ HTTP/1.1" 500 48
+[2026-05-11 06:29:35,997] INFO django.server "POST /api/v1/frontendpackages/send-otp/ HTTP/1.1" 201 109
+[2026-05-11 06:32:02,728] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/settings/base.py changed, reloading.
+[2026-05-11 06:32:03,647] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 06:33:20,651] INFO django.server "POST /api/v1/frontendpackages/verify-otp/ HTTP/1.1" 200 741
+[2026-05-11 06:33:53,122] INFO django.server "POST /api/v1/frontendpackages/tenant-signup/ HTTP/1.1" 200 152
+[2026-05-11 06:33:53,166] ERROR django.server "GET /api/v1/frontendpackages/get-package/ HTTP/1.1" 500 53
+[2026-05-11 06:34:52,898] ERROR django.server "GET /api/v1/frontendpackages/get-package/ HTTP/1.1" 500 53
+[2026-05-11 06:36:46,615] INFO django.server "POST /api/v1/frontendpackages/tenant-signup/ HTTP/1.1" 200 152
+[2026-05-11 06:36:46,685] INFO django.server "GET /api/v1/frontendpackages/get-package/ HTTP/1.1" 200 5566
+[2026-05-11 06:36:57,245] WARNING django.server "POST /api/v1/frontendpackages/create-payment-order/ HTTP/1.1" 403 58
+[2026-05-11 06:38:16,887] WARNING django.server "POST /api/v1/frontendpackages/create-payment-order/ HTTP/1.1" 403 58
+[2026-05-11 06:38:53,957] WARNING django.server "POST /api/v1/frontendpackages/create-payment-order/ HTTP/1.1" 403 58
+[2026-05-11 06:39:05,122] WARNING django.server "POST /api/v1/frontendpackages/create-payment-order/ HTTP/1.1" 403 58
+[2026-05-11 06:47:16,457] INFO django.server "POST /api/v1/frontendpackages/send-otp/ HTTP/1.1" 200 109
+[2026-05-11 06:50:51,775] INFO django.server "POST /api/v1/frontendpackages/verify-otp/ HTTP/1.1" 200 741
+[2026-05-11 06:52:09,877] INFO django.server "POST /api/v1/frontendpackages/tenant-signup/ HTTP/1.1" 200 147
+[2026-05-11 06:52:09,940] INFO django.server "GET /api/v1/frontendpackages/get-package/ HTTP/1.1" 200 5566
+[2026-05-11 06:52:12,000] ERROR django.server "POST /api/v1/frontendpackages/create-payment-order/ HTTP/1.1" 500 52
+[2026-05-11 06:54:00,166] INFO django.server "POST /api/v1/frontendpackages/create-payment-order/ HTTP/1.1" 200 264
+[2026-05-11 06:54:27,703] INFO django.server "POST /api/v1/frontendpackages/create-payment-order/ HTTP/1.1" 200 264
+[2026-05-11 06:56:18,031] INFO django.server "POST /api/v1/frontendpackages/create-payment-order/ HTTP/1.1" 200 264
+[2026-05-11 06:56:26,612] ERROR django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 500 145
+[2026-05-11 06:56:26,637] ERROR django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 500 145
+[2026-05-11 06:57:20,706] INFO django.server "POST /api/v1/frontendpackages/send-otp/ HTTP/1.1" 200 109
+[2026-05-11 07:03:20,307] INFO django.server "OPTIONS /api/v1/frontendpackages/send-otp/ HTTP/1.1" 200 195
+[2026-05-11 07:03:40,305] INFO django.server "OPTIONS /api/v1/frontendpackages/send-otp/ HTTP/1.1" 200 195
+[2026-05-11 07:05:00,930] INFO django.server "POST /api/v1/frontendpackages/send-otp/ HTTP/1.1" 200 109
+[2026-05-11 07:05:25,893] INFO django.server "POST /api/v1/frontendpackages/verify-otp/ HTTP/1.1" 200 741
+[2026-05-11 07:08:52,937] ERROR django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 500 145
+[2026-05-11 07:08:52,971] ERROR django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 500 145
+[2026-05-11 07:08:58,948] INFO django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 200 255
+[2026-05-11 07:08:59,001] WARNING django.server "GET /api/v1/dashboard/get-dashboard-counts/ HTTP/1.1" 403 58
+[2026-05-11 07:08:59,029] WARNING django.server "GET /api/v1/dashboard/get-dashboard-counts/ HTTP/1.1" 403 58
+[2026-05-11 07:09:07,211] WARNING django.server "POST /api/v1/tanents/accounts_tabledata/ HTTP/1.1" 403 58
+[2026-05-11 07:09:07,213] WARNING django.server "POST /api/v1/tanents/accounts_tabledata/ HTTP/1.1" 403 58
+[2026-05-11 07:09:08,048] WARNING django.server "POST /api/v1/packages/packages-table-data/ HTTP/1.1" 403 58
+[2026-05-11 07:09:08,048] WARNING django.server "POST /api/v1/packages/packages-table-data/ HTTP/1.1" 403 58
+[2026-05-11 07:14:52,359] ERROR django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 500 145
+[2026-05-11 07:14:52,397] ERROR django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 500 145
+[2026-05-11 15:12:17,141] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:13:46,323] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:15:17,855] ERROR django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 500 145
+[2026-05-11 15:15:17,882] ERROR django.server "GET /api/v1/backendadmin/get-profile-details/ HTTP/1.1" 500 145
+[2026-05-11 15:26:48,621] INFO django.server "GET /mainadmin/email-verify/ HTTP/1.1" 200 11051
+[2026-05-11 15:26:48,707] WARNING django.server "GET /static/images/logos/evomomentsframe.png HTTP/1.1" 404 7307
+[2026-05-11 15:26:48,711] WARNING django.server "GET /static/css/website/email-verify.css HTTP/1.1" 404 7307
+[2026-05-11 15:26:48,713] WARNING django.server "GET /static/css/website/common.css HTTP/1.1" 404 7307
+[2026-05-11 15:26:48,714] WARNING django.server "GET /static/js/website/common.js HTTP/1.1" 404 7307
+[2026-05-11 15:26:48,717] WARNING django.server "GET /static/js/vendors/JSEcrypt.js HTTP/1.1" 404 7307
+[2026-05-11 15:26:48,717] INFO django.server - Broken pipe from ('127.0.0.1', 64659)
+[2026-05-11 15:26:48,719] WARNING django.server "GET /static/js/public/attendee.js HTTP/1.1" 404 7307
+[2026-05-11 15:26:48,740] WARNING django.server "GET /static/js/website/email-verify.js HTTP/1.1" 404 7307
+[2026-05-11 15:26:49,264] WARNING django.server "GET /favicon.ico HTTP/1.1" 404 7307
+[2026-05-11 15:34:34,009] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/settings/base.py changed, reloading.
+[2026-05-11 15:34:35,532] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:34:40,289] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/settings/development.py changed, reloading.
+[2026-05-11 15:34:41,217] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:35:08,092] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/settings/development.py changed, reloading.
+[2026-05-11 15:35:08,974] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:35:12,112] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/apps/tenants/services.py changed, reloading.
+[2026-05-11 15:35:12,992] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:38:52,167] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/settings/development.py changed, reloading.
+[2026-05-11 15:38:53,572] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:39:46,222] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/settings/base.py changed, reloading.
+[2026-05-11 15:39:47,192] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:39:49,223] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/settings/development.py changed, reloading.
+[2026-05-11 15:39:50,171] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:39:59,386] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/apps/utility/emailservice.py changed, reloading.
+[2026-05-11 15:40:00,198] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:42:28,974] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/public/services.py changed, reloading.
+[2026-05-11 15:42:29,911] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:45:19,244] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:46:06,951] INFO django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 200 271
+[2026-05-11 15:46:08,407] WARNING django.server "GET /clientadmin/dashboard/ HTTP/1.1" 404 7307
+[2026-05-11 15:46:08,468] WARNING django.server "GET /clientadmin/dashboard/fonts/Oswald-Regular.ttf HTTP/1.1" 404 7307
+[2026-05-11 15:46:08,494] WARNING django.server "GET /favicon.ico HTTP/1.1" 404 7307
+[2026-05-11 15:49:29,142] WARNING django.server "GET / HTTP/1.1" 404 7307
+[2026-05-11 15:49:29,208] WARNING django.server "GET /fonts/Oswald-Regular.ttf HTTP/1.1" 404 7307
+[2026-05-11 15:49:29,241] WARNING django.server "GET /favicon.ico HTTP/1.1" 404 7307
+[2026-05-11 15:50:29,490] INFO django.server "POST /api/v1/frontendpackages/send-otp/ HTTP/1.1" 201 109
+[2026-05-11 15:51:17,922] INFO django.server "POST /api/v1/frontendpackages/verify-otp/ HTTP/1.1" 200 788
+[2026-05-11 15:51:17,998] INFO django.server "GET /api/v1/frontendpackages/get-package/ HTTP/1.1" 200 5566
+[2026-05-11 15:52:01,358] INFO django.server "POST /api/v1/frontendpackages/tenant-signup/ HTTP/1.1" 200 158
+[2026-05-11 15:52:01,397] INFO django.server "GET /api/v1/frontendpackages/get-active-payment-gateway/ HTTP/1.1" 200 282
+[2026-05-11 15:52:08,946] INFO django.server "POST /api/v1/frontendpackages/create-payment-order/ HTTP/1.1" 200 264
+[2026-05-11 15:52:51,585] ERROR django.server "PUT /api/v1/frontendpackages/verify-payment/ HTTP/1.1" 500 52
+[2026-05-11 15:55:12,620] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/apps/tenants/services.py changed, reloading.
+[2026-05-11 15:55:14,057] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 15:56:30,421] INFO django.server "GET /api/v1/frontendpackages/get-package/ HTTP/1.1" 200 5566
+[2026-05-11 15:56:30,497] INFO django.server "GET /api/v1/frontendpackages/get-package/ HTTP/1.1" 200 5566
+[2026-05-11 15:56:56,375] INFO django.server "POST /api/v1/frontendpackages/tenant-signup/ HTTP/1.1" 200 158
+[2026-05-11 15:56:56,449] INFO django.server "GET /api/v1/frontendpackages/get-active-payment-gateway/ HTTP/1.1" 200 282
+[2026-05-11 15:57:25,096] INFO django.server "POST /api/v1/frontendpackages/create-payment-order/ HTTP/1.1" 200 264
+[2026-05-11 15:58:08,304] INFO django.server "PUT /api/v1/frontendpackages/verify-payment/ HTTP/1.1" 200 144
+[2026-05-11 16:00:08,477] INFO django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 200 271
+[2026-05-11 16:00:08,972] WARNING django.server "GET /clientadmin/dashboard/ HTTP/1.1" 404 7307
+[2026-05-11 16:00:09,030] WARNING django.server "GET /clientadmin/dashboard/fonts/Oswald-Regular.ttf HTTP/1.1" 404 7307
+[2026-05-11 16:02:40,018] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/settings/base.py changed, reloading.
+[2026-05-11 16:02:42,774] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 16:08:49,290] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/public/views.py changed, reloading.
+[2026-05-11 16:08:50,204] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 16:09:59,786] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/public/views.py changed, reloading.
+[2026-05-11 16:10:00,697] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 16:11:48,305] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/public/views.py changed, reloading.
+[2026-05-11 16:11:49,311] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 16:12:30,698] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 200 763
+[2026-05-11 16:13:05,298] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 200 763
+[2026-05-11 16:13:05,382] WARNING django.server "GET /static/react/assets/app.css HTTP/1.1" 404 7307
+[2026-05-11 16:13:05,382] WARNING django.server "GET /static/react/assets/app.js HTTP/1.1" 404 7307
+[2026-05-11 16:13:59,904] INFO django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 200 260
+[2026-05-11 16:16:07,521] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/public/views.py changed, reloading.
+[2026-05-11 16:16:08,943] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 16:17:05,237] INFO django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 200 260
+[2026-05-11 16:22:02,525] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/public/views.py changed, reloading.
+[2026-05-11 16:22:03,985] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 16:24:55,126] INFO django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 200 260
+[2026-05-11 16:25:16,371] INFO django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 200 260
+[2026-05-11 16:26:01,695] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 16:26:54,752] INFO django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 200 260
+[2026-05-11 16:30:22,865] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/public/views.py changed, reloading.
+[2026-05-11 16:30:23,804] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 16:32:15,496] INFO django.server "POST /api/v1/backendadmin/login/ HTTP/1.1" 200 260
+[2026-05-11 16:32:39,005] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 200 763
+[2026-05-11 16:32:39,059] WARNING django.server "GET /static/react/assets/app.css HTTP/1.1" 404 7307
+[2026-05-11 16:32:39,059] WARNING django.server "GET /static/react/assets/app.js HTTP/1.1" 404 7307
+[2026-05-11 16:32:39,090] WARNING django.server "GET /favicon.ico HTTP/1.1" 404 7307
+[2026-05-11 16:32:45,449] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 200 763
+[2026-05-11 16:32:45,484] WARNING django.server "GET /static/react/assets/app.js HTTP/1.1" 404 7307
+[2026-05-11 16:32:45,484] WARNING django.server "GET /static/react/assets/app.css HTTP/1.1" 404 7307
+[2026-05-11 16:32:46,976] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 200 763
+[2026-05-11 16:32:47,014] WARNING django.server "GET /static/react/assets/app.css HTTP/1.1" 404 7307
+[2026-05-11 16:32:47,014] WARNING django.server "GET /static/react/assets/app.js HTTP/1.1" 404 7307
+[2026-05-11 16:32:47,402] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 200 763
+[2026-05-11 16:32:47,490] WARNING django.server "GET /static/react/assets/app.js HTTP/1.1" 404 7307
+[2026-05-11 16:32:47,491] WARNING django.server "GET /static/react/assets/app.css HTTP/1.1" 404 7307
+[2026-05-11 16:32:47,673] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 200 763
+[2026-05-11 16:32:47,711] WARNING django.server "GET /static/react/assets/app.js HTTP/1.1" 404 7307
+[2026-05-11 16:32:47,711] WARNING django.server "GET /static/react/assets/app.css HTTP/1.1" 404 7307
+[2026-05-11 16:33:44,038] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 200 763
+[2026-05-11 16:33:44,080] WARNING django.server "GET /static/react/assets/app.js HTTP/1.1" 404 7307
+[2026-05-11 16:33:44,081] WARNING django.server "GET /static/react/assets/app.css HTTP/1.1" 404 7307
+[2026-05-11 16:39:35,541] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 200 763
+[2026-05-11 16:39:35,612] WARNING django.server "GET /static/react/assets/app.css HTTP/1.1" 404 7307
+[2026-05-11 16:39:35,615] WARNING django.server "GET /static/react/assets/app.js HTTP/1.1" 404 7307
+[2026-05-11 16:39:35,910] WARNING django.server "GET /favicon.ico HTTP/1.1" 404 7307
+[2026-05-11 16:40:05,190] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 200 763
+[2026-05-11 16:40:05,295] WARNING django.server "GET /static/react/assets/app.css HTTP/1.1" 404 7307
+[2026-05-11 16:40:05,301] WARNING django.server "GET /static/react/assets/app.js HTTP/1.1" 404 7307
+[2026-05-11 16:43:08,962] WARNING django.server "GET /static/react/assets/app.js HTTP/1.1" 404 7307
+[2026-05-11 16:43:31,872] WARNING django.server "GET /static/react/assets/app.js HTTP/1.1" 404 7307
+[2026-05-11 16:44:55,692] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/config/settings/development.py changed, reloading.
+[2026-05-11 16:44:57,213] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 16:45:16,151] INFO django.server "GET /static/react/assets/app.js HTTP/1.1" 200 328228
+[2026-05-11 16:45:52,824] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 200 763
+[2026-05-11 16:45:52,839] INFO django.server "GET /static/react/assets/app.css HTTP/1.1" 200 30753
+[2026-05-11 16:45:52,841] INFO django.server "GET /static/react/assets/app.js HTTP/1.1" 200 328228
+[2026-05-11 16:45:53,083] ERROR django.server "GET /api/v1/clientadmin/get-profile-details/ HTTP/1.1" 500 25507
+[2026-05-11 16:47:28,223] INFO django.server "GET /clientadmin/dashboard/ HTTP/1.1" 200 763
+[2026-05-11 16:47:28,240] INFO django.server "GET /static/react/assets/app.css HTTP/1.1" 200 30753
+[2026-05-11 16:47:28,242] INFO django.server "GET /static/react/assets/app.js HTTP/1.1" 200 328228
+[2026-05-11 16:47:28,417] ERROR django.server "GET /api/v1/clientadmin/get-profile-details/ HTTP/1.1" 500 25492
+[2026-05-11 16:49:37,019] ERROR django.server "GET /api/v1/clientadmin/get-profile-details/ HTTP/1.1" 500 112513
+[2026-05-11 16:52:10,785] ERROR django.server "GET /api/v1/clientadmin/get-profile-details/ HTTP/1.1" 500 112513
+[2026-05-11 16:52:10,787] INFO django.server - Broken pipe from ('127.0.0.1', 51474)
+[2026-05-11 16:52:54,370] ERROR django.server "GET /api/v1/clientadmin/get-profile-details/ HTTP/1.1" 500 112513
+[2026-05-11 16:54:20,034] INFO django.utils.autoreload /Users/manikantavakada/EvokeMoments/Backend/public/services.py changed, reloading.
+[2026-05-11 16:54:21,328] INFO django.utils.autoreload Watching for file changes with StatReloader
+[2026-05-11 16:55:54,918] INFO django.server "POST /api/v1/clientadmin/login/ HTTP/1.1" 200 261
+[2026-05-11 16:55:55,015] ERROR django.server "GET /api/v1/get-dashboard-counts/ HTTP/1.1" 500 224

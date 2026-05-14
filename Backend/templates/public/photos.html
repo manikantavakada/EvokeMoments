@@ -1,0 +1,231 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}Event Photos | EvomomentsFrame{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/public/photos.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css" />
+{% endblock %}
+
+{% block content %}
+
+<section class="photos-viewport">
+
+  <!-- 🔙 BACK NAV -->
+  <div class="photos-nav">
+    <a href="/eventuser/attendedevents/" class="back-link">
+      <i class="bi bi-arrow-left"></i>
+    </a>
+  </div>
+
+  <!-- ================= EVENT HEADER (CENTERED) ================= -->
+  <div class="photos-header">
+    <h1 id="eventNameText">Event Photos</h1>
+    <p id="eventSubText">Browse your moments & highlights</p>
+  </div>
+
+  <!-- ================= TABS + FILTER BUTTON ================= -->
+  <div class="photos-tabs">
+    <button class="photos-tab active" data-tab="your">
+      Your Photos
+    </button>
+    <button class="photos-tab" data-tab="common">
+      Common Photos
+    </button>
+    <button class="filter-fab" id="openFilterDrawer">
+      <i class="bi bi-sliders"></i>
+      Filter
+    </button>
+  </div>
+
+  <!-- ================= GRID ================= -->
+  <div id="photosGrid" class="photos-grid d-none"></div>
+
+  <!-- ===== NEW: PAGINATION CONTAINER ===== -->
+  <div id="paginationContainer" class="pagination-container"></div>
+  <!-- ====================================== -->
+
+  <!-- ================= FACE SEARCH LOADER ================= -->
+  <div id="faceSearchLoader" class="face-search-loader">
+    <div class="loader-card">
+      <div class="scan-ring">
+        <div class="scan-line"></div>
+        <i class="bi bi-person-circle"></i>
+      </div>
+      <h3>Finding your moments</h3>
+      <p id="loaderText">Scanning event photos…</p>
+      <div class="floating-frames">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= EMPTY STATE ================= -->
+  <div id="noPhotos" class="photos-empty d-none">
+    <i class="bi bi-images"></i>
+    <h6>No photos found</h6>
+    <p>We couldn't find any photos here yet.</p>
+  </div>
+
+  <!-- ================= FILTER OVERLAY (DRAWER) ================= -->
+  <div class="filter-overlay" id="filterOverlay"></div>
+
+  <!-- ================= FILTER DRAWER (BOTTOM SLIDE-UP) ================= -->
+  <div class="filter-drawer" id="filterDrawer">
+
+    <div class="filter-drawer-header">
+      <h4>Filters</h4>
+      <button id="closeFilterDrawer">✕</button>
+    </div>
+
+    <!-- Close up frames -->
+    <div class="filter-group">
+      <label class="filter-switch">
+        <input type="checkbox" id="filterCloseup">
+        <span></span>
+        Close up frames
+      </label>
+    </div>
+
+    <!-- Category -->
+    <div class="filter-group">
+      <button class="filter-section-toggle" data-section="category">
+        <span class="toggle-arrow">▼</span>
+        Category
+      </button>
+      <div class="filter-section-content" id="categorySection" style="display: none;">
+        <div class="filter-checkboxes" id="filterCategories"></div>
+      </div>
+    </div>
+
+    <!-- Tags -->
+    <div class="filter-group">
+      <button class="filter-section-toggle" data-section="tags">
+        <span class="toggle-arrow">▼</span>
+        Tags
+      </button>
+      <div class="filter-section-content" id="tagsSection" style="display: none;">
+        <div class="filter-checkboxes" id="filterTags"></div>
+      </div>
+    </div>
+
+    <!-- Date Range
+    <div class="filter-group">
+      <p class="filter-label">Date range</p>
+      <div class="filter-dates">
+        <input type="date" id="filterFromDate">
+        <input type="date" id="filterToDate">
+      </div>
+    </div> -->
+
+    <!-- Filter Actions -->
+    <div class="filter-actions">
+      <button class="filter-clear-btn" id="clearFiltersBtn">
+        Clear
+      </button>
+      <button class="filter-apply-btn" id="applyFiltersBtn">
+        Apply
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ================= TAG ACTION BAR (SELECTION) ================= -->
+  <div class="tag-action-bar d-none" id="tagActionBar">
+
+    <div class="selected-row">
+      <span class="selected-count" id="selectedCount">
+        0 selected
+      </span>
+      <!-- <span id="actionExtras"></span> -->
+      <span class="actionbar-close" id="closeActionBar">
+        &times;
+      </span>
+    </div>
+
+    <button id="openCreateTagModal">
+      Create Tag
+    </button>
+
+    <button id="openRemoveTagModal">
+      Remove Tag
+    </button>
+
+    <button id="openDeleteTagModal" class="danger">
+      Delete Tag
+    </button>
+
+    <button id="shareSelectedBtn" class="secondary">
+      Share
+    </button>
+
+  </div>
+
+  <!-- ================= TAG MODALS ================= -->
+
+  <div class="pf-modal-overlay d-none" id="createTagModal">
+    <div class="pf-modal">
+      <h4>Add or create tag</h4>
+      <p class="modal-subtext">
+        Select an existing tag or create a new one
+      </p>
+
+      <select id="existingTagSelect">
+        <option value="">Select existing tag</option>
+      </select>
+
+      <div style="text-align:center; margin:10px 0; font-size:13px; color:#6f625c;">
+        OR
+      </div>
+
+      <input 
+        type="text" 
+        id="newTagInput" 
+        placeholder="Create new tag"/>
+
+      <div class="modal-actions">
+        <button class="btn-light" id="closeCreateTagModal">Cancel</button>
+        <button class="btn-primary" id="addOrCreateTagBtn">Add Tag</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pf-modal-overlay d-none" id="removeTagModal">
+    <div class="pf-modal">
+      <h4>Remove tag</h4>
+      <p class="modal-subtext">
+        Remove a tag from selected photos
+      </p>
+      <select id="removeTagSelect"></select>
+      <div class="modal-actions">
+        <button class="btn-light" id="closeRemoveTagModal">Cancel</button>
+        <button class="btn-primary" id="confirmRemoveTag">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pf-modal-overlay d-none" id="deleteTagModal">
+    <div class="pf-modal danger">
+      <h4>Delete tag?</h4>
+      <p class="modal-subtext">
+        This will permanently delete this tag from all photos.
+      </p>
+      <select id="deleteTagSelect"></select>
+      <div class="modal-actions">
+        <button class="btn-light" id="closeDeleteTagModal">Cancel</button>
+        <button class="btn-danger" id="confirmDeleteTag">Delete</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js"></script>
+<script src="{% static 'js/public/photos.js' %}"></script>
+{% endblock %}

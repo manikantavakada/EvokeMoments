@@ -1,0 +1,841 @@
+/* =====================================================
+   DESIGN TOKENS (DO NOT RENAME VARIABLES)
+===================================================== */
+
+:root {
+  --attendee-header-height: 56px;
+  --attendee-footer-height: 52px;
+
+  /* Core palette */
+  --color-mocha: #3b2f2a;
+  --color-espresso: #2a211d;
+  --color-cream: #f6f1eb;
+  --color-ivory: #fffaf3;
+  --color-olive: #6b8e4e;
+  --color-gold: #d4a93c;
+
+  /* Text */
+  --text-primary: #2b2623;
+  --text-secondary: #6f625c;
+  --text-muted: #9a8f88;
+
+  /* Borders */
+  --border-soft: rgba(0, 0, 0, 0.08);
+
+  /* Radius */
+  --radius-lg: 18px;
+  --radius-md: 14px;
+
+  --side-menu-width: 280px;
+}
+
+/* =====================================================
+   GLOBAL APP SHELL
+===================================================== */
+
+.attendee-app {
+  min-height: 100vh;
+  padding-top: var(--attendee-header-height);
+
+  background:
+    radial-gradient(
+      1200px 500px at top center,
+      rgba(212, 169, 60, 0.08),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      #f6f1eb 0%,
+      #efe8df 100%
+    );
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* =====================================================
+   HEADER (RICH / PREMIUM)
+===================================================== */
+
+.attendee-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--attendee-header-height);
+  z-index: 1200;
+
+  background: linear-gradient(
+    180deg,
+    var(--color-mocha),
+    var(--color-espresso)
+  );
+
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+
+/* Inner layout */
+.attendee-header-inner {
+  height: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+
+/* LEFT */
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+/* CENTER */
+.header-center {
+  text-align: center;
+}
+
+.brand-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Gold part */
+.brand-evomoments {
+  font-size: 1.22rem;
+  color: var(--color-gold);      /* your gold token */
+  font-weight: 600;
+}
+
+/* Ivory / white part */
+.brand-frame {
+  font-size: 1.02rem; 
+  color: #fdf6ec;
+  font-weight: 500;
+  margin-left: 2px;
+}
+
+/* RIGHT */
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+
+/* =====================================================
+   HAMBURGER (UNCHANGED BEHAVIOR, BETTER LOOK)
+===================================================== */
+
+.btn-menu-toggle {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  color: #fdf6ec;
+  font-size: 1.7rem;
+  cursor: pointer;
+
+  border-radius: 10px;
+
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-menu-toggle:hover {
+  background: rgba(255,255,255,0.10);
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* =====================================================
+   PROFILE ICON (PREMIUM, FAST)
+===================================================== */
+
+.header-profile {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+
+  border-radius: 50%;
+  color: #fdf6ec;
+  font-size: 1.45rem;
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.header-profile.dropdown-toggle::after {
+  display: none; /* removes default arrow */
+}
+
+.header-profile:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 6px 14px rgba(0,0,0,0.28);
+}
+
+
+
+
+/* =====================================================
+   MOBILE TWEAK
+===================================================== */
+
+@media (max-width: 576px) {
+  .brand-name {
+    font-size: 0.95rem;
+  }
+}
+
+.attendee-brand .brand-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  color: #fdf6ec;
+}
+
+.attendee-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-profile {
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  color: #fdf6ec; /* solid ivory */
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-profile:hover {
+  transform: translateY(-1px);
+  color: #6b8e4e; /* olive – matches buttons */
+}
+
+.btn-profile:focus {
+  outline: none;
+  color: #6b8e4e;
+}
+
+
+/* Dropdown */
+.dropdown-menu {
+  background: var(--color-ivory);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+}
+
+.dropdown-item {
+  color: var(--text-primary);
+}
+
+.dropdown-item:hover {
+  background: rgba(107, 142, 78, 0.08);
+}
+
+.dropdown-divider {
+  border-color: var(--border-soft);
+}
+
+
+
+/* =====================================================
+   HEADER NAV LINK
+===================================================== */
+
+.attendee-nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: #f0e7dc;
+  text-decoration: none;
+
+  padding: 6px 10px;
+  border-radius: 10px;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.attendee-nav-link:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+.attendee-main {
+  min-height: calc(100vh - var(--attendee-footer-height));
+  padding: 1.25rem;
+  padding-bottom: calc(var(--attendee-footer-height) + 1.5rem);
+}
+
+/* =====================================================
+   CARD (ELEVATED / SOFT)
+===================================================== */
+
+.attendee-card {
+  background: var(--color-ivory);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  padding: 1.4rem;
+
+  box-shadow:
+    0 20px 35px rgba(0,0,0,0.12),
+    0 4px 10px rgba(0,0,0,0.05);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.attendee-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 28px 50px rgba(0,0,0,0.18),
+    0 8px 16px rgba(0,0,0,0.08);
+}
+
+/* =====================================================
+   PREMIUM FOOTER – EVOMOMENTSFRAME
+===================================================== */
+
+.pf-footer {
+  margin-top: 80px;
+  background:
+    linear-gradient(
+      180deg,
+      #2a211d 0%,
+      #1e1815 100%
+    );
+  color: #e7dbcf;
+  overflow: hidden;
+}
+
+/* ---------- Divider strip ---------- */
+.pf-footer-divider {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-footer-divider span {
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #6b8e4e,
+    transparent
+  );
+  animation: footerLineGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes footerLineGlow {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+/* ---------- Content wrapper ---------- */
+.pf-footer-content {
+  padding: 42px 20px 26px;
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+
+  animation: footerReveal 0.9s ease both;
+}
+
+@keyframes footerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Brand ---------- */
+.pf-footer-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  margin-bottom: 6px;
+  color: #fffaf3;
+}
+
+.pf-footer-tagline {
+  font-size: 14px;
+  color: #cfc2b6;
+  max-width: 360px;
+  margin: 0 auto 26px;
+  line-height: 1.6;
+}
+
+/* ---------- Social ---------- */
+.pf-footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.pf-footer-social a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #e7dbcf;
+  font-size: 16px;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.pf-footer-social a:hover {
+  background: rgba(107,142,78,0.25);
+  transform: translateY(-3px);
+}
+
+/* ---------- Links ---------- */
+.pf-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 20px;
+  margin-bottom: 26px;
+}
+
+.pf-footer-links a {
+  font-size: 13px;
+  color: #bfb1a6;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* Disable footer links temporarily */
+
+
+
+.pf-footer-links a:hover {
+  color: #ffffff;
+}
+
+/* ---------- Bottom ---------- */
+.pf-footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  color: #a8978a;
+}
+
+.pf-powered-by {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pf-powered-by img {
+  height: 18px;
+  opacity: 0.85;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 768px) {
+  .pf-footer-content {
+    padding: 60px 20px 30px;
+  }
+
+  .pf-footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* ===============================
+   FOOTER SCALE ADJUSTMENT
+=============================== */
+
+.pf-footer-title .brand-evomoments {
+  font-size: 1.35rem;      /* footer slightly larger */
+}
+
+.pf-footer-title .brand-frame {
+  font-size: 1.12rem;
+}
+
+
+/* ===============================
+   MOBILE FOOTER LEFT ALIGN ONLY
+=============================== */
+
+@media (max-width: 767px) {
+
+  .pf-footer-content {
+    text-align: left;
+  }
+
+  .pf-footer-social {
+    justify-content: flex-start;
+  }
+
+  .pf-footer-links {
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pf-footer-bottom {
+    align-items: flex-start;
+  }
+
+  .pf-footer-tagline {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+
+/* =====================================================
+   GLOBAL LOADER
+===================================================== */
+
+.attendee-loader {
+  position: fixed;
+  inset: 0;
+  background: rgba(246, 241, 235, 0.85);
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.attendee-loader-card {
+  background: var(--color-ivory);
+  padding: 26px 32px;
+  border-radius: var(--radius-md);
+  text-align: center;
+
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.25);
+}
+
+.attendee-loader-card p {
+  color: var(--text-secondary);
+}
+
+/* =====================================================
+   MICRO-ANIMATION (SUBTLE)
+===================================================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.attendee-card,
+.attendee-header,
+.attendee-footer {
+  animation: fadeUp 0.6s ease both;
+}
+
+/* =====================================================
+   RESPONSIVE TWEAKS
+===================================================== */
+
+@media (min-width: 768px) {
+  .attendee-main {
+    padding: 2rem 0;
+    padding-bottom: calc(var(--attendee-footer-height) + 2rem);
+  }
+}
+
+
+
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--color-olive);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+
+
+/* =====================================================
+   PF MODALS – GLOBAL
+===================================================== */
+
+.pf-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  will-change: opacity, transform;
+}
+
+
+.pf-overlay.hidden {
+  display: none;
+}
+
+.pf-modal {
+  width: 90%;
+  max-width: 380px;
+  background: #fffaf3;
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.25);
+
+  animation: pfPop 0.35s ease;
+}
+
+@keyframes pfPop {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.pf-modal h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #2b2623;
+}
+
+.pf-modal p {
+  font-size: 14px;
+  color: #6f625c;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+/* Buttons */
+
+.pf-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.pf-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pf-btn-secondary {
+  background: #ece6dc;
+  color: #2b2623;
+}
+
+.pf-btn-danger {
+  background: linear-gradient(135deg, #c0392b, #e74c3c);
+  color: #fff;
+}
+
+/* ================= PF STATUS ================= */
+
+.pf-notify {
+  max-width: 340px;
+}
+
+.pf-notify.success h3 {
+  color: #2e7d32;
+}
+
+.pf-notify.error h3 {
+  color: #c0392b;
+}
+
+
+/* =================================
+   PF MODAL – VERTICAL ACTIONS
+================================= */
+
+.pf-actions.vertical {
+  flex-direction: column;
+}
+
+
+
+
+
+
+/* =================================
+   models start
+================================= */
+
+
+:root {
+  --toast-bg: rgba(30, 30, 30, 0.95);
+  --success: #2ecc71;
+  --error: #ff4757;
+  --glass: blur(12px);
+}
+
+/* Container for stacking toasts */
+#toast-container {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Toast Styling */
+.toast-card {
+  background: var(--toast-bg);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  
+  /* Desktop Size: BIG and Professional */
+  width: 500px; 
+  
+  animation: slideInRight 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.toast-card.slide-out {
+  animation: slideOutRight 0.4s ease forwards;
+}
+
+.toast-icon { font-size: 32px; }
+.toast-content { flex: 1; }
+.toast-title { font-weight: 800; font-size: 18px; margin-bottom: 4px; letter-spacing: 1px; }
+.toast-message { font-size: 15px; color: #bbb; line-height: 1.4; }
+.toast-close { cursor: pointer; color: #777; font-size: 24px; transition: 0.2s; }
+.toast-close:hover { color: #fff; }
+
+/* Status Specific Colors */
+.t-success .toast-title { color: var(--success); }
+.t-error .toast-title { color: var(--error); }
+
+/* --- MOBILE "AS-IS" RESPONSIVENESS --- */
+@media (max-width: 600px) {
+  #toast-container { top: 20px; right: 20px; left: 20px; }
+  .toast-card { width: 100%; padding: 15px; gap: 15px; }
+  .toast-icon { font-size: 24px; }
+  .toast-title { font-size: 16px; }
+}
+
+/* --- CONFIRMATION MODAL --- */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100000;
+  opacity: 0; visibility: hidden; transition: 0.3s;
+}
+.confirm-overlay.active { opacity: 1; visibility: visible; }
+.confirm-modal {
+  background: #1a1a1a;
+  padding: 40px;
+  border-radius: 24px;
+  text-align: center;
+  width: 90%;
+  max-width: 500px; /* Big for Desktop */
+  border: 1px solid rgba(255,255,255,0.05);
+  transform: scale(0.9); transition: 0.3s;
+}
+.confirm-overlay.active .confirm-modal { transform: scale(1); }
+
+.confirm-actions { display: flex; gap: 15px; }
+.c-btn { flex: 1; padding: 15px; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.c-cancel { background: #333; color: #fff; }
+.c-confirm { background: var(--success); color: #000; }
+.c-btn:hover { transform: translateY(-3px); opacity: 0.9; }
+
+/* Animations */
+@keyframes slideInRight {
+  from { transform: translateX(110%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideOutRight {
+  to { transform: translateX(120%); opacity: 0; }
+}
+
+
+/* =================================
+   models end
+================================= */

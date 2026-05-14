@@ -1,0 +1,169 @@
+/* =====================================================
+   SIDE MENU (OFF-CANVAS, PREMIUM)
+===================================================== */
+
+.side-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1090;
+}
+
+.side-menu-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =====================================================
+   MENU PANEL
+===================================================== */
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: var(--side-menu-width);
+
+  background: linear-gradient(
+    180deg,
+    #3b2f2a,
+    #2a211d
+  );
+
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+  z-index: 1100;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.side-menu.active {
+  transform: translateX(0);
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.side-menu-header {
+  height: 56px;
+  padding: 0 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.side-menu-header .brand {
+  font-weight: 600;
+  color: #fffaf3;
+  letter-spacing: 0.4px;
+}
+
+.side-menu-header button {
+  background: transparent;
+  border: none;
+  color: #fffaf3;
+  font-size: 18px;
+}
+
+/* =====================================================
+   MENU ITEMS
+===================================================== */
+
+.side-menu-list {
+  list-style: none;
+  padding: 12px;
+  margin: 0;
+  flex: 1;
+}
+
+.side-menu-list li {
+  margin-bottom: 6px;
+}
+
+.side-menu-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 14px;
+  border-radius: 14px;
+
+  text-decoration: none;
+  color: #f0e7dc;
+  font-size: 15px;
+
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.side-menu-list a i {
+  font-size: 18px;
+}
+
+.side-menu-list a:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateX(4px);
+}
+
+/* Logout emphasis */
+.side-menu-list li.logout a {
+  color: #f5b7b1;
+}
+
+.side-menu-list li.logout a:hover {
+  background: rgba(245,183,177,0.15);
+}
+
+
+
+
+
+/* =====================================================
+   DESKTOP PUSH LAYOUT (>= 992px)
+===================================================== */
+
+@media (min-width: 992px) {
+
+  /* No overlay on desktop */
+  .side-menu-overlay {
+    display: none !important;
+  }
+
+  /* Menu visible when open */
+  body.menu-open-desktop .side-menu {
+    transform: translateX(0);
+  }
+
+  /* Push content instead of translating */
+  body.menu-open-desktop .attendee-main {
+    margin-left: var(--side-menu-width);
+  }
+
+  /* Smooth layout shift */
+  .attendee-main {
+    transition: margin-left 0.35s cubic-bezier(.2,.8,.2,1);
+  }
+}
+
+
+/* =====================================================
+   MOBILE OVERLAY (DEFAULT)
+===================================================== */
+
+body.menu-open-mobile .side-menu {
+  transform: translateX(0);
+}
+
+body.menu-open-mobile .side-menu-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+

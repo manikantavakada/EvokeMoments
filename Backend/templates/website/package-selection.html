@@ -1,0 +1,114 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}Select Package - EvomomentsFrame{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/website/package-selection.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <div class="package-selection-wrapper">
+        <div class="container-package-selection">
+            <!-- Left: Sidebar -->
+            <div class="package-selection-sidebar">
+                <!-- Progress Steps -->
+                <div class="progress-container-ps">
+                    <h6 class="progress-title-ps">Step 2 of 4</h6>
+                    
+                    <div class="progress-steps-ps">
+                        <div class="progress-step-ps completed">
+                            <div class="step-circle-ps">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+                            <span class="step-label-ps">Email</span>
+                        </div>
+
+                        <div class="progress-step-ps active">
+                            <div class="step-circle-ps">
+                                <span>2</span>
+                            </div>
+                            <span class="step-label-ps">Package</span>
+                        </div>
+
+                        <div class="progress-step-ps">
+                            <div class="step-circle-ps">
+                                <span>3</span>
+                            </div>
+                            <span class="step-label-ps">Signup</span>
+                        </div>
+
+                        <div class="progress-step-ps">
+                            <div class="step-circle-ps">
+                                <span>4</span>
+                            </div>
+                            <span class="step-label-ps">Payment</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar-container-ps">
+                        <div class="progress-bar-fill-ps" style="width: 50%"></div>
+                    </div>
+                </div>
+
+                <!-- Current Package Card (Old User Only) -->
+                <div class="current-package-card" id="currentPackageCard" style="display: none;">
+                    <h6 class="current-package-title">Your Current Package</h6>
+                    <div class="current-package-details">
+                        <h5 class="current-package-name" id="currentPackageName">-</h5>
+                        <p class="current-package-price" id="currentPackagePrice">-</p>
+                        <div class="current-package-badge">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span id="currentPackageStatus">Active</span>
+                        </div>
+                    </div>
+                    <div id="currentPackageDetails"></div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="info-card-ps">
+                    <div class="info-icon-ps">
+                        <i class="bi bi-lightbulb"></i>
+                    </div>
+                    <h6>Choose Your Plan</h6>
+                    <p>Select the perfect package for your event photography needs.</p>
+                </div>
+            </div>
+
+            <!-- Right: Packages -->
+            <div class="package-selection-content">
+                <div class="content-header-ps">
+                    <h2 class="content-title-ps">Select Your Package</h2>
+                    <p class="content-subtitle-ps" id="contentSubtitle">Choose a plan to get started</p>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state-ps" id="loadingStatePackages">
+                    <div class="spinner-border text-secondary" role="status">
+                        <span class="visually-hidden">Loading packages...</span>
+                    </div>
+                    <p class="mt-3">Loading packages...</p>
+                </div>
+
+                <!-- Packages Container -->
+                <div class="packages-container-ps" id="packagesContainer" style="display: none;">
+                    <!-- Packages will be rendered here -->
+                </div>
+
+                <!-- Back Button -->
+                <div class="text-center mt-5">
+                    <a href="/mainadmin/email-verify/" class="link-back-ps">
+                        <i class="bi bi-arrow-left"></i> Back to Email Verify
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/website/package-selection.js' %}"></script>
+{% endblock %}

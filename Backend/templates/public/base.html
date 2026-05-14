@@ -1,0 +1,288 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>{% block title %}EvomomentsFrame{% endblock %}</title>
+
+    <!-- Mobile-first -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Global Attendee Styles -->
+    <link href="{% static 'css/public/commonStyle.css' %}" rel="stylesheet">
+
+    <!-- Side Menu Styles -->
+    <link href="{% static 'css/public/sideMenu.css' %}" rel="stylesheet">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<!-- ================= PF CONFIRM MODAL ================= -->
+<div id="pfConfirmOverlay" class="pf-overlay hidden">
+  <div class="pf-modal">
+    <h3 id="pfConfirmTitle">Confirm action</h3>
+    <p id="pfConfirmMessage"></p>
+
+    <div class="pf-actions">
+      <button class="pf-btn pf-btn-secondary" id="pfConfirmCancel">
+        Cancel
+      </button>
+      <button class="pf-btn pf-btn-danger" id="pfConfirmOk">
+        Yes
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PF STATUS MODAL ================= -->
+<div id="pfNotifyOverlay" class="pf-overlay hidden">
+  <div class="pf-modal pf-notify">
+    <h3 id="pfNotifyTitle"></h3>
+    <p id="pfNotifyMessage"></p>
+  </div>
+</div>
+
+
+
+
+<body class="attendee-app">
+
+    <!-- ================= HEADER ================= -->
+    <header class="attendee-header">
+    <div class="container-fluid container-md attendee-header-inner">
+
+        <!-- LEFT: Hamburger -->
+        <div class="header-left">
+        <button
+            id="menuToggleBtn"
+            class="btn-menu-toggle"
+            aria-label="Open menu"
+        >
+            <i class="bi bi-list"></i>
+        </button>
+        </div>
+
+        <!-- CENTER: Brand -->
+        <div class="header-center">
+        <span class="brand-name">
+            <span class="brand-evomoments">Evomoments</span><span class="brand-frame">Frame</span>
+        </span>
+        </div>
+
+        <!-- RIGHT: Profile -->
+        <div class="header-right dropdown">
+
+        <button
+            class="header-profile dropdown-toggle"
+            type="button"
+            id="profileDropdown"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            aria-label="Profile menu"
+        >
+            <i class="bi bi-person-circle"></i>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+            <li>
+            <a class="dropdown-item" href="/eventuser/updateProfile/">
+                <i class="bi bi-person me-2"></i> Profile
+            </a>
+            </li>
+
+            <li><hr class="dropdown-divider"></li>
+
+            <li>
+            <a class="dropdown-item text-danger" href="javascript:void(0)" onclick="logoutBtnAction()">
+                <i class="bi bi-power me-2"></i> Logout
+            </a>
+            </li>
+        </ul>
+
+        </div>
+    </div>
+    </header>
+
+
+
+    <!-- ================= SIDE MENU OVERLAY ================= -->
+    <div id="sideMenuOverlay" class="side-menu-overlay"></div>
+
+    <!-- ================= SIDE MENU ================= -->
+    <nav id="sideMenu" class="side-menu" aria-hidden="true">
+        <div class="side-menu-header">
+            <span class="brand">EvomomentsFrame</span>
+            <button id="closeMenuBtn" aria-label="Close menu">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <ul class="side-menu-list">
+            <li>
+                <a href="/eventuser/attendedevents/">
+                    <i class="bi bi-calendar-event"></i>
+                    <span>Events</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/eventuser/updateProfile/">
+                    <i class="bi bi-person"></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/eventuser/about/">
+                    <i class="bi bi-info-circle"></i>
+                    <span>About Us</span>
+                </a>
+            </li>
+
+            <li class="logout">
+            <a class="logout-action" onclick="logoutBtnAction()">
+                <i class="bi bi-power"></i>
+                <span>Logout</span>
+            </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="attendee-main">
+        <div class="container-fluid container-md">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- ================= PREMIUM FOOTER ================= -->
+    <footer class="pf-footer">
+
+    <!-- Elegant divider strip -->
+    <div class="pf-footer-divider">
+        <span></span>
+    </div>
+
+    <!-- Footer content -->
+    <div class="pf-footer-content">
+
+        <!-- Brand block -->
+        <div class="pf-footer-brand">
+        <h3 class="pf-footer-title">
+            <span class="brand-evomoments">Evomoments</span><span class="brand-frame">Frame</span>
+        </h3>
+
+        <p class="pf-footer-tagline">
+            Find yourself in the moments you lived.
+        </p>
+        </div>
+
+        <!-- Social presence -->
+        <div class="pf-footer-social">
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/evokemoments/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+        </a>
+
+        <!-- Twitter / X -->
+        <a href="https://twitter.com/evoke_moments"
+            target="_blank"
+            rel="noopener"
+            aria-label="Twitter / X">
+            <i class="bi bi-twitter-x"></i>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://linkedin.com/showcase/evomoments2connect/"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+        </a>
+
+        <!-- Email -->
+        <a href="mailto:sales.team@evokemoments.com"
+            aria-label="Email">
+            <i class="bi bi-envelope-fill"></i>
+        </a>
+
+        </div>
+
+
+        <!-- Legal links -->
+        <div class="pf-footer-links">
+        <a href="https://evomomentsconnect.in/privacy-policy/" target="_blank" rel="noopener">
+            Privacy Policy
+        </a>
+
+        <a href="https://evomomentsconnect.in/terms-conditions/" target="_blank" rel="noopener">
+            Terms & Conditions
+        </a>
+
+        <a href="https://evomomentsconnect.in/cookie-policy/" target="_blank" rel="noopener">
+            Cookie Policy
+        </a>
+
+        <a href="https://evomomentsconnect.in/#contact">
+            Contact Us
+        </a>
+        </div>
+
+        <!-- Bottom strip -->
+        <div class="pf-footer-bottom">
+        <span>© {{ now|date:"Y" }} EvomomentsFrame</span>
+
+        <span class="pf-powered-by">
+        Powered by
+        <!-- <a href="https://evokemoments.com/" target="_blank" rel="noopener">
+            <img src="{% static 'images/logos/evokemoments_white.png' %}"
+                alt="evokemoments"
+                loading="lazy">
+        </a> -->
+        </span>
+        </div>
+
+    </div>
+    </footer>
+
+
+    <!-- ================= JS ================= -->
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Vendor -->
+    <script src="{% static 'js/vendors/JSEcrypt.js' %}"></script>
+
+    <!-- Attendee Common JS (includes side menu logic) -->
+    <script src="{% static 'js/public/attendee.js' %}"></script>
+
+    <!-- (includes side menu logic) -->
+    <script src="{% static 'js/public/sideMenu.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+    <!-- ================= GLOBAL LOADER ================= -->
+    <div id="attendeeLoader" class="attendee-loader d-none">
+        <div class="attendee-loader-card">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-3 mb-0">Loading…</p>
+        </div>
+    </div>
+
+</body>
+</html>

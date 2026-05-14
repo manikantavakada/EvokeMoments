@@ -1,0 +1,190 @@
+/* =====================================================
+   ABOUT US VIEWPORT
+===================================================== */
+
+.pf-about-viewport {
+  padding: 48px 16px 80px;
+
+  background:
+    radial-gradient(
+      900px 400px at top center,
+      rgba(212,169,60,0.18),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      #f6f1eb 0%,
+      #efe7dc 100%
+    );
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =====================================================
+   HERO / BRAND IDENTITY
+===================================================== */
+
+.pf-about-hero {
+  position: relative;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.pf-about-hero h1 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+
+.pf-gold {
+  color: #d4a93c;
+}
+
+.pf-white {
+  color: #2b2623;
+  margin-left: 2px;
+}
+
+.pf-about-tagline {
+  font-size: 14px;
+  color: #6f625c;
+}
+
+/* =====================================================
+   ORBIT ANIMATION (INTELLIGENCE FEEL)
+===================================================== */
+
+.pf-about-orbit {
+  position: absolute;
+  inset: -22px;
+  pointer-events: none;
+}
+
+.pf-about-orbit span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(107,142,78,0.45);
+
+  animation: orbitFloat 6s linear infinite;
+}
+
+.pf-about-orbit span:nth-child(1) {
+  top: 0;
+  left: 50%;
+  animation-delay: 0s;
+}
+
+.pf-about-orbit span:nth-child(2) {
+  bottom: 0;
+  left: 20%;
+  animation-delay: 2s;
+}
+
+.pf-about-orbit span:nth-child(3) {
+  top: 40%;
+  right: 0;
+  animation-delay: 4s;
+}
+
+@keyframes orbitFloat {
+  0% {
+    transform: rotate(0deg) translateX(22px);
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg) translateX(22px);
+    opacity: 0.3;
+  }
+}
+
+/* =====================================================
+   CONTENT CARD
+===================================================== */
+
+.pf-about-card {
+  max-width: 640px;
+  width: 100%;
+
+  background: #fffaf3;
+  border-radius: 24px;
+  padding: 34px 26px;
+
+  box-shadow:
+    0 32px 50px rgba(0,0,0,0.14),
+    0 8px 18px rgba(0,0,0,0.06);
+
+  animation: aboutReveal 0.8s ease both;
+}
+
+@keyframes aboutReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pf-about-card p {
+  font-size: 15px;
+  color: #3b2f2a;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+/* =====================================================
+   VALUES GRID
+===================================================== */
+
+.pf-about-values {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 28px 0;
+}
+
+@media (min-width: 768px) {
+  .pf-about-values {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pf-value {
+  padding: 18px;
+  border-radius: 18px;
+
+  background: rgba(107,142,78,0.08);
+}
+
+.pf-value h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2b2623;
+  margin-bottom: 6px;
+}
+
+.pf-value p {
+  font-size: 13px;
+  color: #6f625c;
+  margin: 0;
+}
+
+/* =====================================================
+   FOOTNOTE
+===================================================== */
+
+.pf-about-footnote {
+  font-size: 14px;
+  color: #6f625c;
+  text-align: center;
+}

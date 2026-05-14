@@ -1,0 +1,341 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}EvomomentsFrame - Intelligent Photo Discovery for Events{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/website/landing.css' %}">
+{% endblock %}
+
+{% block navbar_items %}
+<li class="nav-item">
+    <a class="nav-link-v2" href="#features">Features</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link-v2" href="#pricing">Pricing</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link-v2" href="#about">About</a>
+</li>
+<li class="nav-item ms-3">
+    <a class="btn btn-v2 rounded-pill px-4" href="/mainadmin/email-verify/">Get Started</a>
+</li>
+{% endblock %}
+
+{% block content %}
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="hero-section-v2">
+        <div class="hero-bg-gradient"></div>
+        
+        <div class="container-xxl">
+            <div class="row align-items-center justify-content-between min-vh-100">
+                <!-- Left Content -->
+                <div class="col-lg-6">
+                    <div class="hero-content-v2">
+                        <span class="hero-badge">Transform Your Events</span>
+                        
+                        <h1 class="hero-title-v2">
+                            Find Your Memories Instantly
+                        </h1>
+
+                        <p class="hero-subtitle-v2">
+                            Smart photo discovery powered by AI. Privacy-first, consent-based, 
+                            and built for modern events.
+                        </p>
+
+                        <div class="cta-group-v2 mt-5">
+                            <a href="#pricing" class="btn-hero-v2 primary">
+                                <span>Explore Plans</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                            <a href="#features" class="btn-hero-v2 outline">
+                                Learn More
+                            </a>
+                        </div>
+
+                        <!-- Minimal Stats -->
+                        <div class="stats-minimal mt-5 pt-4">
+                            <div class="stat-minimal">
+                                <span class="stat-value">10K+</span>
+                                <span class="stat-label">Events</span>
+                            </div>
+                            <div class="stat-minimal">
+                                <span class="stat-value">99.9%</span>
+                                <span class="stat-label">Accurate</span>
+                            </div>
+                            <div class="stat-minimal">
+                                <span class="stat-value">500M+</span>
+                                <span class="stat-label">Photos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual -->
+                <div class="col-lg-6 d-none d-lg-block">
+                    <div class="hero-visual-v2">
+                        <div class="glass-card gc-1">
+                            <div class="gc-icon">
+                                <i class="bi bi-camera"></i>
+                            </div>
+                            <div class="gc-text">
+                                <h6>Face Recognition</h6>
+                                <p>Instant matching</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card gc-2">
+                            <div class="gc-icon">
+                                <i class="bi bi-shield-lock"></i>
+                            </div>
+                            <div class="gc-text">
+                                <h6>Privacy Secured</h6>
+                                <p>Your data, protected</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card gc-3">
+                            <div class="gc-icon">
+                                <i class="bi bi-lightning-charge"></i>
+                            </div>
+                            <div class="gc-text">
+                                <h6>Lightning Fast</h6>
+                                <p>Milliseconds, not minutes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FEATURES SECTION ================= -->
+    <section id="features" class="features-section-v2 py-5">
+        <div class="container-xxl">
+            <div class="section-header-v2">
+                <h2 class="section-title-v2">Why EvomomentsFrame</h2>
+                <p class="section-desc-v2">Built for event organizers who care about attendee experience</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Feature Card 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card-v2">
+                        <div class="feature-icon-v2">
+                            <span class="icon-bg">
+                                <i class="bi bi-lightning-fill"></i>
+                            </span>
+                        </div>
+                        <h4 class="feature-title-v2">Precision</h4>
+                        <p class="feature-text-v2">
+                            Advanced recognition tuned for real-world conditions. Finds your photos 
+                            in milliseconds, not minutes.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card-v2">
+                        <div class="feature-icon-v2">
+                            <span class="icon-bg">
+                                <i class="bi bi-shield-check"></i>
+                            </span>
+                        </div>
+                        <h4 class="feature-title-v2">Privacy</h4>
+                        <p class="feature-text-v2">
+                            Consent-based workflows with controlled access. Your data stays private, 
+                            always compliant with GDPR.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card-v2">
+                        <div class="feature-icon-v2">
+                            <span class="icon-bg">
+                                <i class="bi bi-cpu"></i>
+                            </span>
+                        </div>
+                        <h4 class="feature-title-v2">Reliability</h4>
+                        <p class="feature-text-v2">
+                            Built for scale. Handles thousands of concurrent users without breaking 
+                            a sweat. Enterprise-grade uptime.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="how-works-v2 py-5">
+        <div class="container-xxl">
+            <div class="section-header-v2">
+                <h2 class="section-title-v2">Simple Three-Step Process</h2>
+                <p class="section-desc-v2">Get your photos in seconds</p>
+            </div>
+
+            <div class="row g-5 align-items-center">
+                <!-- Step 1 -->
+                <div class="col-lg-4">
+                    <div class="step-card-v2">
+                        <div class="step-number">01</div>
+                        <h4>Upload Your Face</h4>
+                        <p>Secure face capture with your consent. Your image never leaves our platform.</p>
+                    </div>
+                </div>
+
+                <!-- Arrow -->
+                <div class="col-lg-4 text-center d-none d-lg-block">
+                    <div class="step-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="col-lg-4">
+                    <div class="step-card-v2">
+                        <div class="step-number">02</div>
+                        <h4>Smart Matching</h4>
+                        <p>Our AI scans event photos and matches them with your face. Takes seconds.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 - Full Width -->
+                <div class="col-lg-4 offset-lg-4 mt-4">
+                    <div class="step-card-v2">
+                        <div class="step-number">03</div>
+                        <h4>Download & Share</h4>
+                        <p>Get your photos instantly and share them directly to social media.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= COMPARISON TABLE ================= -->
+    <section class="comparison-v2 py-5">
+        <div class="container-xxl">
+            <div class="section-header-v2">
+                <h2 class="section-title-v2">We vs Traditional Methods</h2>
+            </div>
+
+            <div class="comparison-table-v2">
+                <div class="comparison-row header">
+                    <div class="comparison-cell">Feature</div>
+                    <div class="comparison-cell">EvomomentsFrame</div>
+                    <div class="comparison-cell">Traditional Gallery</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Find Your Photos</div>
+                    <div class="comparison-cell check"><i class="bi bi-check-lg"></i> Instant</div>
+                    <div class="comparison-cell cross"><i class="bi bi-x-lg"></i> Manual search</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Privacy</div>
+                    <div class="comparison-cell check"><i class="bi bi-check-lg"></i> Only yours visible</div>
+                    <div class="comparison-cell cross"><i class="bi bi-x-lg"></i> Public gallery</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Photo Management</div>
+                    <div class="comparison-cell check"><i class="bi bi-check-lg"></i> Seamless</div>
+                    <div class="comparison-cell cross"><i class="bi bi-x-lg"></i> Fragmented</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell">Setup Time</div>
+                    <div class="comparison-cell check"><i class="bi bi-check-lg"></i> 5 minutes</div>
+                    <div class="comparison-cell cross"><i class="bi bi-x-lg"></i> Hours</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PRICING SECTION ================= -->
+    <section id="pricing" class="pricing-section-v2 py-5">
+        <div class="container-xxl">
+            <div class="section-header-v2">
+                <h2 class="section-title-v2">Pricing Plans</h2>
+                <p class="section-desc-v2">Choose what works for you</p>
+            </div>
+
+            <div class="row g-4 justify-content-center" id="packagesContainer-v2">
+                <!-- Packages loaded here -->
+                <div class="spinner-border text-secondary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="about-section-v2 py-5">
+        <div class="container-xxl">
+            <div class="section-header-v2">
+                <h2 class="section-title-v2">About EvomomentsFrame</h2>
+            </div>
+
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <p class="about-text">
+                        EvomomentsFrame is a privacy-first photo discovery platform designed for conferences, 
+                        brand activations, large gatherings, and professionally managed events.
+                    </p>
+                    <p class="about-text">
+                        We enable attendees to instantly find their photos using secure face matching technology, 
+                        eliminating manual searches and fragmented workflows.
+                    </p>
+                    <p class="about-text">
+                        Built for high-volume environments where speed, accuracy, and trust matter.
+                    </p>
+
+                    <div class="about-grid">
+                        <div class="about-item-v2">
+                            <h6>Enterprise Ready</h6>
+                            <p>Scales to thousands of users</p>
+                        </div>
+                        <div class="about-item-v2">
+                            <h6>Privacy First</h6>
+                            <p>GDPR compliant by design</p>
+                        </div>
+                        <div class="about-item-v2">
+                            <h6>Developer Friendly</h6>
+                            <p>REST API & webhooks</p>
+                        </div>
+                        <div class="about-item-v2">
+                            <h6>Support 24/7</h6>
+                            <p>Dedicated support team</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 d-flex align-items-center justify-content-end">
+                    <img src="{% static 'images/logos/evomomentsframe.png' %}" alt="EvomomentsFrame Logo" style="max-width: 500px; height: auto; filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.1));" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA SECTION ================= -->
+    <section class="cta-section-v2 py-5">
+        <div class="container-xxl text-center">
+            <h2 class="section-title-v2 mb-4">Ready to Transform Your Event?</h2>
+            <p class="section-desc-v2 mb-4">Start free. No credit card required.</p>
+            <a href="#pricing" class="btn-hero-v2 primary">
+                <span>Choose Your Plan</span>
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/website/landing.js' %}"></script>
+{% endblock %}

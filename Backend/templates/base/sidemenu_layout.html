@@ -1,0 +1,489 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block vendor_css %}
+    {% block menu_vendor_css %}{% endblock %}
+{% endblock %}
+
+{% block css %}
+    <link href="{% static 'css/common/sideMenu.css' %}" rel="stylesheet">
+    {% block menu_css %}{% endblock %}
+{% endblock %}
+
+{% block title %}
+
+    {% if pageData.admin_console == 'CLIENT_ADMIN' %}
+      <title>P2C | Evomoments Frame | Admin</title>
+    {% endif %}
+
+    {% if pageData.admin_console == 'MAIN_ADMIN' %}
+      <title> P2C | Evomoments Frame | Main Admin</title>
+    {% endif %}
+
+{% endblock %}
+{% block content %}
+
+<div class="container-fluid topStrip">
+    <div class="row h-100">
+
+      <div class="col-lg-2 col-md-3 col-sm-12 d-flex">
+          <img class='img-fluid sidemenu-logo-img'
+          src="{% static 'images/logos/p2c_reverse_logo.png' %}" alt="Evomoments Frame"/>
+      </div>
+
+      <div class="col-lg-10 col-md-9 col-sm-12 msd-p">
+
+        <div class="row h-100">
+
+          <div class="col-2 col-lg-auto d_n_min768 msd-f" style="display: none;">
+            <button type="button" class="navbar-toggler" id="sidemenu_toggler" data-toggle="collapse"
+              data-target="#sidemenu_collapse">
+              <span class="navbar-toggler-icon"><i class="fas fa-bars "></i></span>
+            </button>
+          </div>
+
+          <div class="col-6 col-lg-9 df-s">
+            {% if pageData.admin_console == 'CLIENT_ADMIN' %}
+            <div class="org-logo-wrapper">
+              <!-- <img class="img-fluid org-logo-img" src="{% static 'images/logos/evomomentsframe_white_logo.png' %}" alt="{{ pageData.org_title }}"> -->
+              <img class="img-fluid org-logo-img"
+                    id="tenantLogoImg"
+                    src="{% if pageData.tenant_logo %}{{ pageData.tenant_logo }}{% else %}{% static 'images/logos/evomomentsframe_white_logo.png' %}{% endif %}"
+                    alt="Organization Logo">
+              <span class="logo-pencil" onclick="openLogoModal()">
+                <i class="fas fa-edit"></i>
+              </span>
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="col-3 col-lg  text-right" >
+            <div class="dropdown">
+              <a class="nav-link txt-primary dropdown-toggle d-flex plr-0 msdf-10" aria-expanded="false" aria-haspopup="true"
+                data-toggle="dropdown" href="#" id="navbarDropdownMenuLink">
+                <i class="fa fa-user-circle mtb-auto mr-1 fs-20"></i>
+                <!-- <span class="mr-1 user_name" id="topStripCurrentUserName">-</span> -->
+                <span class="mr-1 user_name" id="topStripCurrentUserName">
+                  {{ pageData.current_user_email|default:"-" }}
+                </span>
+              </a>
+              <div class="dropdown-menu fs-14 dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
+                <a class="dropdown-item user_action my_profile" onclick="myProfileBtnAction()">
+                  <i class="fa fa-user mr-2"></i>My Profile
+                </a>
+                <a class="dropdown-item user_action change_pswrd" onclick="changePwdBtnAction()">
+                  <i class="fa fa-key mr-2"></i>Change Password
+                </a>
+                <a class="dropdown-item user_action logout" onclick="logoutBtnAction()">
+                  <i class="fa fa-power-off mr-2"></i>Logout
+                </a>
+              </div>
+            </div>
+            
+          </div>
+
+          <nav class="navbar col-12 collapse" id="sidemenu_collapse">
+            <!-- SideMenu Starting -->
+           
+            <div class="col-lg-2 col-md-3 col-sm-12 sideMenu-bg sidemenu_block">
+  
+              <div class="row sidemenu-body">
+              
+                <ul class="menu-option pt-2 mb-0 h-100 w-100">
+                  
+                  {% for val in pageData.currentMenu %}
+
+                  <li 
+                    class="menu-opt-li {% if pageData.page_link == val.link %}menu-opt-li-selected{% endif %} {% if pageData.page_link == val.link and val.subMenu %}menu-opt-li-open{% endif %}">
+                    {% if val.subMenu %} 
+                    <a class="menu-option-content" onclick="openSubMenu(this)">
+                      <img class="img-fluid sidemenu-opt-icon notactive"
+                        src="{% static 'images/sidemenu/' %}{{ val.icon }}">
+                      <img class="img-fluid sidemenu-opt-icon active"
+                        src="{% static 'images/sidemenu/' %}{{ val.icon }}">
+                      <span>{{ val.name }}</span>
+
+                       {% if val.code == 'NOTIFICATIONS' and pageData.notf_count %}
+                          <span class="sidemenu-badge">{{ pageData.notf_count }}</span>
+                       {% endif %}
+
+                      <i class="fa fa-angle-right arrow float-right" style="margin-top: 4px;"></i>
+                    </a>
+                    <ul class="menu-option innerMenuOpt menuSubOptions">
+                      {% for subMenu in val.subMenu %}
+                      <li
+                        class="menu-opt-li {% if subMenu.subMenu %}submenu-opt-li{% endif %} {% if subMenu.subMenu and pageData.sub_link == subMenu.link %}submenu-opt-li-open{% endif %} {% if not subMenu.subMenu and pageData.sub_link == subMenu.link %}menu-opt-li-selected{% endif %}">
+                        {% if subMenu.subMenu %}
+                        <a class="menu-option-content {% if pageData.sub_link == subMenu.link %}submenu-opt-li-selected{% endif %}"
+                          onclick="openInnerMenu(this)">
+                          <span>{{ subMenu.name }}</span>
+                          <i class="fa fa-angle-right arrow float-right" style="margin-top: 4px;"></i>
+                        </a>
+                        <ul class="menu-option menuSubOptions">
+                          {% for innerMenu in subMenu.subMenu %}
+                          <li class="menu-opt-li {% if pageData.inner_link == innerMenu.link %}menu-opt-li-selected{% endif %}">
+                            <a class="menu-option-content" href="{{ innerMenu.link }}">
+                              <span>{{ innerMenu.name }}</span>
+                            </a>
+                          </li>
+                          {% endfor %}
+                        </ul>
+                        {% else %}
+                        <a class="menu-option-content" href="{{ subMenu.link }}">
+                          <span>{{ subMenu.name }}</span>
+                        </a>
+                        {% endif %}
+                      </li>
+                      {% endfor %}
+                    </ul>
+                    {% else %}
+                    <a class="menu-option-content" href="{{ val.link }}">
+                      <img class="img-fluid sidemenu-opt-icon notactive"
+                        src="{% static 'images/sidemenu/' %}{{ val.icon }}">
+                      <img class="img-fluid sidemenu-opt-icon active"
+                        src="{% static 'images/sidemenu/' %}{{ val.icon }}">
+                      <span>{{ val.name }}</span>
+
+                      {% if val.code == 'NOTIFICATIONS' and pageData.notf_count %}
+                        <span class="sidemenu-badge">{{ pageData.notf_count }}</span>
+                      {% endif %}
+                    </a>
+                    {% endif %}
+                  </li>
+                  {% endfor %}
+
+                </ul>
+              </div>
+  
+              <div class="row sidemenu-provedBy">
+                <p>Powered By</p>
+                <img class="img-fluid" src="{% static 'images/logos/evokemoments_white.png' %}"
+                  alt="Evomoments Frame.,">
+              </div>
+  
+            </div>
+            <!-- SideMenu Ending -->
+          </nav>
+  
+        </div>
+
+      </div>
+
+    </div>
+
+</div>
+<!-- TopStrip Ending -->
+
+<!-- Body Container Starting -->
+<div class="container-fluid body-container">
+  <div class="row h-100 ">
+
+    <!-- SideMenu Starting -->
+    <div class="col-lg-2 col-md-3 col-sm-12 sideMenu-bg sidemenu_block msd-0">
+
+      <div class="row sidemenu-body">
+        <ul class="menu-option pt-2 mb-0 h-100 w-100">
+          {% for val in pageData.currentMenu %}
+          
+          <li class="menu-opt-li {% if pageData.page_link == val.link %}menu-opt-li-selected{% endif %} {% if pageData.page_link == val.link and val.subMenu %}menu-opt-li-open{% endif %}">
+            
+            {% if val.subMenu %}
+
+            <a class="menu-option-content" onclick="openSubMenu(this)">
+
+              <img class="img-fluid sidemenu-opt-icon notactive" src="/static/images/sidemenu/{{ val.inct_icon }}">
+              <img class="img-fluid sidemenu-opt-icon active" src="/static/images/sidemenu/{{ val.icon }}">
+
+              <span>{{ val.name }}</span>
+
+              {% if val.code == 'NOTIFICATIONS' and pageData.notf_count %}
+                <span class="sidemenu-badge">{{ pageData.notf_count }}</span>
+              {% endif %}
+
+              <i class="fa fa-angle-right arrow float-right" style="margin-top: 4px;"></i>
+            </a>
+
+            <ul class="menu-option innerMenuOpt menuSubOptions">
+
+              {% for subMenu in val.subMenu %}
+              <li class="menu-opt-li {% if subMenu.subMenu %}submenu-opt-li{% endif %} {% if subMenu.subMenu and pageData.sub_link == subMenu.link %}submenu-opt-li-open{% endif %} {% if not subMenu.subMenu and pageData.sub_link == subMenu.link %}menu-opt-li-selected{% endif %}">
+                {% if subMenu.subMenu %}
+                <a class="menu-option-content {% if pageData.sub_link == subMenu.link %}submenu-opt-li-selected{% endif %}"
+                  onclick="openInnerMenu(this)">
+                  <span>{{ subMenu.name }}</span>
+                  <i class="fa fa-angle-right arrow float-right" style="margin-top: 4px;"></i>
+                </a>
+                <ul class="menu-option menuSubOptions">
+                  {% for innerMenu in subMenu.subMenu %}
+                  <li class="menu-opt-li {% if pageData.inner_link == innerMenu.link %}menu-opt-li-selected{% endif %}">
+                    <a class="menu-option-content" 
+                        href="{% if pageData.admin_console == 'MAIN_ADMIN' %}/mainadmin/{% else %}/clientadmin/{% endif %}{{ innerMenu.link }}">
+                      <span>{{ innerMenu.name }}</span>
+                    </a>
+                  </li>
+                  {% endfor %}
+                </ul>
+                {% else %}
+                <!-- Submenu item without further submenus -->
+                <a class="menu-option-content" 
+                    href="{% if pageData.admin_console == 'MAIN_ADMIN' %}/mainadmin/{% else %}/clientadmin/{% endif %}{{ subMenu.link }}">
+                  <span>{{ subMenu.name }}</span>
+                  {% if val.code == 'NOTIFICATIONS' and pageData.notf_count %}
+                    <span class="sidemenu-badge">{{ pageData.notf_count }}</span>
+                  {% endif %}
+
+                </a>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+
+            {% else %}
+            <!-- Top-level menu item without submenu -->
+            <a class="menu-option-content" 
+                href="{% if pageData.admin_console == 'MAIN_ADMIN' %}/mainadmin/{% else %}/clientadmin/{% endif %}{{ val.link }}">
+              <img class="img-fluid sidemenu-opt-icon notactive" src="/static/images/sidemenu/{{ val.inct_icon }}">
+              <img class="img-fluid sidemenu-opt-icon active" src="/static/images/sidemenu/{{ val.icon }}">
+              <span>{{ val.name }}</span>
+              
+              {% if val.code == 'NOTIFICATIONS' and pageData.notf_count %}
+                <span class="sidemenu-badge">{{ pageData.notf_count }}</span>
+              {% endif %}
+
+            </a>
+
+            {% endif %}
+          </li>
+
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="row sidemenu-provedBy">
+        <p>Powered By</p>
+        <img class="img-fluid" src="{% static 'images/logos/evokemoments_white.png' %}"
+          alt="Evomoments Frame.,">
+      </div>
+
+    </div>
+    <!-- SideMenu Ending -->
+
+    <!-- Rest of your layout remains unchanged -->
+    <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12 p-0 menu_content_container">
+      <div class="w-100 pb-5 sideMenu-content-area">
+        {% block menu_content %}{% endblock %}
+      </div>
+
+      <div class="menu_content_copyrights">
+        <h6 class="menu_content_copyrights_text float-right">
+          © {% now "Y" %} Evomoments Frame. All Rights Reserved. &nbsp;|&nbsp; Powered by Evokemoments &nbsp;|&nbsp; App Version: 1.0.0
+        </h6>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+<!-- Body Container Ending -->
+
+<!-- Admin MyProfile Modal Structure -->
+<div class="modal fade customModal" id="myProfileModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+  
+        <!-- Modal Header -->
+        <div class="modal-header modalCustomHeader">
+          <h5 class="modal-title">My Profile</h5>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+  
+        <!-- Modal body -->
+        <div class="modal-body">
+  
+          <div class="row previewCls">
+  
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Email : *</label>
+                <label class="formControlLabel showOnPreview email">-</label>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Mobile No : *</label>
+                <label class="formControlLabel showOnPreview mobileno">-</label>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Last Login : *</label>
+                <label class="formControlLabel showOnPreview lastlogin">-</label>
+              </div>
+            </div>
+
+          </div>
+  
+        </div>
+  
+        <!-- Modal footer -->
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+        </div>
+  
+      </div>
+    </div>
+</div>
+  
+<!-- Admin Change Pwd Modal Structure -->
+<div class="modal fade customModal" id="adminChangePwdModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header modalCustomHeader">
+        <h5 class="modal-title">Change Password</h5>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+
+        <form id="changePwdForm">
+          <div class="row">
+            
+            <div class="col-md-6">
+              <div class="form-group position-relative">
+                <label>Old Password : *</label>
+
+                <input id="adminOldPwd"
+                  type="password"
+                  name="oldPwd"
+                  class="form-control mandatoryLocal pr-5"
+                  data-label="Old Password"
+                  placeholder="Enter Old Password"
+                  maxlength="20" />
+
+                <span class="password-toggle" data-target="#adminOldPwd">
+                  <i class="fa fa-eye"></i>
+                </span>
+              </div>
+            </div>
+
+
+            <div class="col-md-6">
+              <div class="form-group position-relative">
+                <label>New Password : *</label>
+                <input id="adminNewPwd"
+                  type="password"
+                  name="newPwd"
+                  class="form-control mandatoryLocal pr-5"
+                  data-type="password"
+                  data-label="New Password"
+                  placeholder="Enter New Password"
+                  maxlength="20" />
+
+                <span class="password-toggle" data-target="#adminNewPwd">
+                  <i class="fa fa-eye"></i>
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group position-relative">
+                <label>Confirm Password : *</label>
+                <input id="adminConfirmPwd"
+                  type="password"
+                  name="confirmPwd"
+                  class="form-control mandatoryLocal pr-5"
+                  data-type="confirm-password"
+                  data-new-password="#adminNewPwd"
+                  data-label="Confirm Password"
+                  placeholder="Enter Confirm Password"
+                  maxlength="20" />
+
+                <span class="password-toggle" data-target="#adminConfirmPwd">
+                  <i class="fa fa-eye"></i>
+                </span>
+              </div>
+            </div>
+            
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-success" onclick="adminChangePwdAction()">Change</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- change tenant logo -->
+ <div class="modal fade customModal" id="adminChangeLogoModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header modalCustomHeader">
+        <h5 class="modal-title">Change Logo</h5>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <form id="changeLogoForm">
+          
+          <div class="row">
+
+            <!-- Preview -->
+            <div class="col-md-12 text-center mb-3">
+              <img id="logoPreview"
+                   src=""
+                   alt="Logo Preview"
+                   style="height: 80px; object-fit: contain; border: 1px dashed #ccc; padding: 8px; border-radius: 6px; display:none;">
+            </div>
+
+            <!-- File Input -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Select Logo : *</label>
+                <input id="logoFileInput"
+                  type="file"
+                  name="logo"
+                  class="form-control mandatoryLocal"
+                  data-label="Logo"
+                  accept="image/*"
+                  onchange="previewLogo(this)" />
+                <small class="text-muted">Accepted: JPG, PNG, SVG. Max size: 2MB</small>
+              </div>
+            </div>
+
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-success" onclick="adminChangeLogoAction()">Change</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+  
+{% endblock %}
+{% block vendor_scripts %}
+{% block menu_vendor_scripts %}{% endblock %}
+{% endblock %}
+{% block scripts %}
+    <script src="{% static 'js/common/sideMenu.js' %}"></script>
+    {% block menu_scripts %}{% endblock %}
+{% endblock %}

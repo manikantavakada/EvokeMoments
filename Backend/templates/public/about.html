@@ -1,0 +1,81 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}About Us | EvomomentsFrame{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/public/about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="pf-about-viewport">
+
+  <!-- Animated identity band -->
+  <div class="pf-about-hero">
+    <div class="pf-about-orbit">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <h1>
+      <span class="pf-gold">Evomoments</span><span class="pf-white">Frame</span>
+    </h1>
+
+    <p class="pf-about-tagline">
+      Intelligent photo discovery for modern events.
+    </p>
+  </div>
+
+  <!-- Content card -->
+  <div class="pf-about-card">
+
+    <p>
+      <strong>EvomomentsFrame</strong> is a privacy-first photo discovery platform
+      designed for conferences, brand activations, large gatherings, and
+      professionally managed events.
+    </p>
+
+    <p>
+      We enable attendees to instantly find their photos using secure face
+      matching technology, eliminating manual searches, public galleries,
+      and fragmented sharing workflows.
+    </p>
+
+    <p>
+      The platform is built to support high-volume environments where speed,
+      accuracy, and trust matter, while maintaining strict consent-driven
+      access and data protection standards.
+    </p>
+
+    <div class="pf-about-values">
+
+      <div class="pf-value">
+        <h4>Precision</h4>
+        <p>Advanced recognition tuned for real-world lighting and crowd dynamics.</p>
+      </div>
+
+      <div class="pf-value">
+        <h4>Privacy</h4>
+        <p>Consent-based workflows with controlled access and secure isolation.</p>
+      </div>
+
+      <div class="pf-value">
+        <h4>Reliability</h4>
+        <p>Engineered to perform consistently across high-traffic event timelines.</p>
+      </div>
+
+    </div>
+
+    <p class="pf-about-footnote">
+      EvomomentsFrame helps organizers deliver a refined post-event experience —
+      transforming captured moments into instantly accessible memories.
+    </p>
+
+  </div>
+
+</section>
+
+
+{% endblock %}

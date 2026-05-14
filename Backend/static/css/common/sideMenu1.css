@@ -1,0 +1,304 @@
+.citydropdown:focus,.citydropdown:hover{
+  outline: 0 !important;
+}
+
+.sidemenu_block {
+  border-right: 1px solid rgba(33, 33, 33, 0.1);
+}
+
+.sidemenu-logo{
+  border-bottom: 1px solid var(--app-primary-light-color);
+  height: 88px;
+}
+
+.sidemenu-logo-img{
+    max-height: 55px;
+    margin: auto;
+}
+
+.sidemenu-provedBy {
+  border-top: 1px solid rgba(33, 33, 33, 0.1);
+  height: 85px;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+}
+.sidemenu-provedBy p {
+  font-size: 10px;
+  margin: 10px 15px 0px;
+}
+.sidemenu-provedBy img {
+  height: 46px;
+  padding-left: 10px;
+}
+
+.sidemenu-body {
+  overflow-y: auto !important;
+  height: CALC(100vh - 145px);
+  font-size: 14px;
+}
+.menu-option-content-img {
+  height: 30px;
+  margin: 9px 5px 9px 10px;
+}
+.menu-option-content-icon {
+  font-size: 16px;
+  width: 20px;
+}
+.sidemenu-opt-icon {
+  height: 18px;
+  width: 18px;
+  margin-right: 0.5rem;
+  display: none;
+}
+.sidemenu-opt-icon.notactive {
+  display: unset;
+}
+.sidemenu-opt-icon.active {
+  display: none;
+}
+.menu-opt-li-selected .sidemenu-opt-icon.notactive {
+  display: none;
+}
+.menu-opt-li-selected .sidemenu-opt-icon.active {
+  display: unset;
+}
+.menu-option {
+  list-style-type: none;
+  -webkit-padding-start: 0px;
+  -moz-padding-start: 0px;
+}
+
+.menu-opt-li {
+  position: relative;
+}
+.menu-opt-li a {
+  color: var(--app-body-text-color);
+  text-decoration: none;
+  width: 100%;
+  display: block;
+  padding: 8px 15px;
+}
+.menuSubOptions{
+  display: none;
+}
+.menu-opt-li-open > a.menu-option-content {
+  background: rgba(33, 33, 33, 0.05);
+}
+.menu-opt-li-open .menuSubOptions{
+  display: block;
+}
+.submenu-opt-li .menuSubOptions{
+  display: none;
+}
+a.menu-option-content {
+  cursor: pointer;
+}
+.submenu-opt-li.submenu-opt-li-open .menuSubOptions{
+  display: block;
+}
+.menu-opt-li-open .arrow::before{
+  content: "\f107";
+}
+.submenu-opt-li .arrow::before{
+  content: "\f105";
+}
+.submenu-opt-li.submenu-opt-li-open .arrow::before{
+  content: "\f107";
+}
+/* .menuSubOptions .menu-opt-li {
+  display: table;
+} */
+.menuSubOptions .menu-opt-li a {
+  padding: 8px 15px 8px 47px;
+  color: var(--app-light-text-color);
+}
+.innerMenuOpt .menuSubOptions .menu-opt-li a {
+  padding-left: 62px;
+}
+.menu-opt-li a:hover {
+  background: rgba(33, 33, 33, 0.05);
+}
+.menu-opt-li-selected > a.menu-option-content {
+  background-color: var(--app-primary-color);
+  color: white;
+}
+.menu-opt-li .innerMenuOpt a.menu-option-content.submenu-opt-li-selected {
+  background-color: rgba(33, 33, 33, 0.05);
+}
+.menuSubOptions .menu-opt-li-selected > a.menu-option-content {
+  /* background-color: rgba(33, 33, 33, 0.05); */
+  background-color: rgb(200 201 203);;
+  color: var(--app-light-text-color);
+  /* color: black; */
+  font-weight: bold;
+}
+
+.topStrip{
+  position: relative;
+  height: 60px;
+  z-index: 1;
+  border-bottom: 1px solid rgba(33, 33, 33, 0.1);
+  color: var(--app-header-text-color);
+}
+
+.topStrip-heading {
+  font-size: 24px;
+}
+
+.topStrip a {
+  color: var(--app-header-text-color);
+}
+.topStrip a.pageLink {
+  text-decoration: underline;
+}
+.topStrip .dropdown-toggle::after {
+  margin: auto;
+  margin-left: 2px;
+}
+.topStrip .toggleSearchBtn {
+  padding: .5rem;
+  margin-right: .25rem;
+}
+.toggleSearchBtn {
+  cursor: pointer;
+}
+
+
+.body-container {
+  height: calc(100vh - 60px);
+}
+
+.menu_content_container {
+  background-color: var(--app-main_bg-color);
+  height: calc(100vh - 60px);
+  overflow: auto;
+}
+.sideMenu-content-area {
+  min-height: calc(100vh - 100px);
+}
+
+.menu_content_copyrights {
+  border-top: 1px solid rgba(33, 33, 33, 0.1);
+  height: 40px;
+}
+.menu_content_copyrights_text {
+  color: var(--app-light-text-color);
+  padding: 12px 15px 0px 15px;
+  font-size: 13px;
+  margin: 0px;
+  display: inline-block;
+}
+
+.page-header {
+  padding: 13px 0px;
+}
+.page-header .page_heading {
+  font-size: 1.25rem;
+  line-height: 26px;
+}
+
+/**************************************************
+       ScrollBar Styles Starting
+**************************************************/
+.sidemenu-body::-webkit-scrollbar-thumb {
+  background: rgba(135, 135, 135, 0.52);
+}
+
+.sidemenu-body::-webkit-scrollbar {
+  width: 4px;
+}
+/**************************************************
+       ScrollBar Styles Ending
+**************************************************/
+
+/*  mobile media queries*/
+
+
+@media screen and (min-width:320px) and (max-width:700px){
+  .msd-0{
+    display: none !important;
+  }
+
+  .navbar{
+    background-color: white;
+  }
+
+  .pageHeaderContainer{
+    padding-top: 60px;
+  }
+
+  .msd-p{
+    padding: 6px;
+    background-color: white;
+  }
+
+  .msd-f{
+    display: block !important;
+  }
+
+  .msd-s{
+    overflow: auto;
+  }
+
+  .msd-pl{
+    padding-left: 20px !important;
+  }
+
+  .msd-ss{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 10px;
+  }
+
+  .msd-ss2{
+    float: right;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .searchContainer{
+    padding-top: 50px;
+  }
+
+  .primary-app-btn{
+    max-height: 35px;
+  }
+
+  .navbar-toggler-icon{
+    height: 1em !important;
+  }
+
+  #sidemenu_toggler{
+    display: flex;
+    align-items: center;
+  }
+
+  .df-s{
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .no-m{
+    margin: 0px !important;
+  }
+
+  .msdf-10{
+    font-size: 10px;
+  }
+
+  .msd-ph{
+    font-size: 1.23rem !important;
+  }
+
+  .primary-app-btn{
+    font-size: 11px;
+  }
+
+
+}
+
+.dropdown {
+  float:right
+}

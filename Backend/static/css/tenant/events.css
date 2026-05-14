@@ -1,0 +1,176 @@
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 45px;
+  height: 22px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .3s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #28a745;
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* ================= FORM VALIDATION STYLING ================= */
+.form-control.is-invalid {
+  border-color: #dc3545;
+  background-image: none;
+}
+
+.form-control.is-invalid:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+
+/* ================= BANNER IMAGE PREVIEW (Production) ================= */
+#bannerPreview {
+  max-width: 280px;
+  margin: 16px 0;
+}
+
+#bannerPreviewImg {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#bannerPreview .mt-1 {
+  margin-top: 8px;
+}
+
+#removeBannerBtn {
+  font-size: 13px;
+}
+
+
+
+/* ================= USAGE BADGE (POLISHED) ================= */
+.usage-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 18px;
+  background: #f0f4f8;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  letter-spacing: 0.3px;
+  transition: all 0.25s ease;
+  position: relative;
+  cursor: default;
+}
+
+.usage-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-right: 6px;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+/* Warning state (80%+) */
+.usage-badge.warning {
+  background: #fef9e7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  box-shadow: 0 1px 3px rgba(244, 158, 11, 0.1);
+}
+
+/* Critical state (100%) */
+.usage-badge.critical {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  box-shadow: 0 1px 3px rgba(239, 68, 68, 0.1);
+}
+
+/* ✅ TOOLTIP - Fixed positioning */
+.usage-badge[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  background: #1f2937;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 10000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  top: 50%;
+  left: 100%;
+  margin-left: 12px;
+  transform: translateY(-50%);
+}
+
+/* ✅ SHOW ON HOVER */
+.usage-badge:hover::after {
+  opacity: 1;
+}
+
+
+
+.usage-badge-modal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #f0f4f8;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  margin-left: auto;
+}
+
+.usage-badge-modal.critical {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}

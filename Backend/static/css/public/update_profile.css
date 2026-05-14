@@ -1,0 +1,476 @@
+/* =====================================================
+   ONBOARDING VIEWPORT (WARM / PREMIUM)
+===================================================== */
+
+.onboarding-viewport {
+  width: 100%;
+  min-height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px;
+
+  background:
+    radial-gradient(
+      900px 500px at top center,
+      rgba(212, 169, 60, 0.18),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      #f6f1eb 0%,
+      #efe7dc 100%
+    );
+}
+
+/* =====================================================
+   CARD (SOFT, PHYSICAL, EXPENSIVE)
+===================================================== */
+
+.onboarding-card {
+  max-width: 420px;
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 32px;
+
+  background: #fffaf3;
+  border-radius: 22px;
+  border: 1px solid rgba(0,0,0,0.06);
+
+  box-shadow:
+    0 32px 50px rgba(0,0,0,0.16),
+    0 8px 18px rgba(0,0,0,0.08);
+
+  animation: cardEnter 0.6s ease both;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   TEXT
+===================================================== */
+
+.onboarding-step {
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #8b7f77;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #2b2623;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #6f625c;
+  margin-bottom: 26px;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   FILE INPUT (HIDDEN BUT ACTIVE)
+===================================================== */
+
+#face_photo {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* =====================================================
+   FACE UPLOAD BOX (HERO ELEMENT)
+===================================================== */
+
+.face-upload-box {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  border: 2px dashed rgba(107, 142, 78, 0.45);
+
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(255,255,255,0.9),
+      rgba(255,255,255,0.6)
+    );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.face-upload-box:hover {
+  border-color: #6b8e4e;
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 0 0 8px rgba(107,142,78,0.18),
+    0 24px 40px rgba(0,0,0,0.18);
+}
+
+.face-upload-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* =====================================================
+   PLACEHOLDER
+===================================================== */
+
+.upload-placeholder {
+  text-align: center;
+  font-size: 13px;
+  color: #7a6f68;
+}
+
+.upload-placeholder i {
+  font-size: 26px;
+  display: block;
+  margin-bottom: 6px;
+  color: #6b8e4e;
+}
+
+/* =====================================================
+   HINT
+===================================================== */
+
+.upload-hint {
+  font-size: 12px;
+  color: #8b7f77;
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+/* =====================================================
+   CONTINUE BUTTON (CONFIDENT, NOT LOUD)
+===================================================== */
+
+.continue-btn {
+  padding: 13px;
+  font-weight: 500;
+  border-radius: 14px;
+  border: none;
+
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    #6b8e4e,
+    #8fae63
+  );
+
+  box-shadow:
+    0 14px 28px rgba(107,142,78,0.35);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.continue-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+
+  box-shadow:
+    0 20px 38px rgba(107,142,78,0.45);
+}
+
+/* =====================================================
+   MOBILE TWEAKS
+===================================================== */
+
+@media (max-width: 576px) {
+
+  .onboarding-card {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .face-upload-box {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* =====================================================
+   FULL WIDTH FIX (KEEP AS-IS)
+===================================================== */
+
+@media (max-width: 576px) {
+  .attendee-main > .container-fluid,
+  .attendee-main > .container-md {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+
+
+
+/* =====================================================
+   CONTEXT NAVIGATION
+===================================================== */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #6b8e4e;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================
+   PROFILE ACTIONS
+===================================================== */
+
+.profile-secondary-actions {
+  margin-top: 12px;
+}
+
+.profile-secondary-actions .btn {
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+
+
+
+
+/* =====================================================
+   PHOTO ACTIONS
+===================================================== */
+
+
+.face-upload-wrapper {
+  text-align: center;
+}
+
+.camera-modal video {
+  width: 100%;
+  border-radius: 14px;
+  background: #000;
+  margin-bottom: 14px;
+}
+
+.camera-modal canvas.hidden {
+  display: none;
+}
+
+
+body.pf-modal-open {
+  overflow: hidden;
+}
+
+
+.pf-btn:active {
+  transform: scale(0.97);
+}
+
+
+/* =============================
+   PHOTO ACTION BUTTONS
+============================= */
+
+.photo-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+
+.photo-actions .btn {
+  border-radius: 12px;
+  font-size: 13px;
+  padding: 6px 12px;
+}
+
+.photo-actions .btn:hover {
+  transform: translateY(-1px);
+}
+
+
+
+video {
+  will-change: transform;
+}
+
+
+
+@keyframes shakeSoft {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+  100% { transform: translateX(0); }
+}
+
+.face-upload-box.shake {
+  animation: shakeSoft 0.45s ease;
+}
+
+
+
+
+
+/* =====================================================
+   FACE DETECTION STYLES
+===================================================== */
+
+.face-detection-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+#faceCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#cameraVideo {
+  width: 100%;
+  border-radius: 14px;
+  background: #000;
+  display: block;
+}
+
+/* =====================================================
+   FACE STATUS INDICATOR
+===================================================== */
+
+.face-status {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  min-width: 200px;
+  text-align: center;
+}
+
+.status-text {
+  font-size: 13px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.face-status.face-found {
+  background: rgba(107, 142, 78, 0.8);
+  animation: pulse-success 0.6s ease;
+}
+
+.face-status.face-not-found {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.status-success {
+  color: #fff;
+}
+
+.status-warning {
+  color: #ffd700;
+}
+
+/* =====================================================
+   PULSE ANIMATION (FACE FOUND)
+===================================================== */
+
+@keyframes pulse-success {
+  0% {
+    transform: translateX(-50%) scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   CAPTURE BUTTON STATE
+============================= */
+
+#captureBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#captureBtn:not(:disabled) {
+  cursor: pointer;
+  animation: enabledPulse 0.4s ease;
+}
+
+@keyframes enabledPulse {
+  0% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =====================================================
+   MOBILE FACE DETECTION
+============================= */
+
+@media (max-width: 576px) {
+  .face-status {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .status-text {
+    font-size: 12px;
+  }
+}

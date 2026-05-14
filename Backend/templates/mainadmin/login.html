@@ -1,0 +1,127 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block css %}
+<link href="{% static 'css/admin/login.css' %}?v=1.0.0" rel="stylesheet">
+{% endblock %}
+{% block content %}
+
+<div class="login-wrapper">
+
+  <!-- EvomomentsConnect (parent brand) - above card -->
+  <div class="outer-logo">
+      <div class="parent-brand">
+          <span>Part of</span>
+          <img src="{% static '/images/logos/P2c-logo-for-website.png' %}" alt="EvomomentsConnect Logo">
+      </div>
+  </div>
+
+  <div class="container" id="container">
+
+      <!-- FORGOT PASSWORD -->
+      <div class="form-container forgot-container">
+          <form id="forgotForm" method="post">
+              {% csrf_token %}
+
+              <h1>Forgot Password?</h1>
+              <span>Enter your email to reset your password</span>
+
+              <input type="email"
+                  name="email"
+                  id="forgotEmail"
+                  placeholder="Email"
+                  class="mandatoryLocal"
+                  required>
+
+              <button type="button" onclick="sendResetLink()">
+                  Send Reset Link
+              </button>
+              <!-- Mobile only: back to login -->
+              <span class="mobile-switch" id="mobileBackToLogin">← Back to Login</span>
+
+          </form>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="form-container login-container">
+          <form id="loginForm" method="post">
+
+              <!-- EvomomentsFrame logo - inside login card -->
+              <!-- <div class="inner-logo">
+                  <img src="{% static '/images/logos/evomomentsframe.png' %}" alt="EvomomentsFrame Logo">
+              </div> -->
+
+              <h1>Login</h1>
+
+              <div class="social-container"></div>
+
+              <input type="text" placeholder="Email" class="mandatoryLocal" name="username" required>
+
+              <div class="password-field-container">
+                  <input type="password"
+                      name="password"
+                      id="confirmPassword"
+                      placeholder="Password"
+                      class="mandatoryLocal"
+                      required>
+                  <i class="fas fa-eye password-toggle-icon"
+                      onclick="togglePasswordVisibility('confirmPassword', this)"></i>
+              </div>
+
+              <a href="#" id="forgot-trigger">Forgot your password?</a>
+              <button type="submit" onclick="loginBtnAction(this)">Login</button>
+              <!-- Mobile only: switch to forgot panel -->
+              <span class="mobile-switch" id="mobileForgotTrigger">Reset Password</span>
+
+          </form>
+      </div>
+
+      <!-- OVERLAY -->
+      <div class="overlay-container">
+          <div class="overlay">
+
+              <div class="overlay-panel overlay-left">
+                  <h1>Back to Login</h1>
+                  <p>Sign in again using your credentials</p>
+                  <button class="ghost" id="backToLogin">Login</button>
+              </div>
+
+              <div class="overlay-panel overlay-right">
+                  <h1>Forgot Password?</h1>
+                  <p>No worries! Reset it in seconds 👇</p>
+                  <button class="ghost" id="forgotBtn">Reset</button>
+              </div>
+
+          </div>
+      </div>
+
+  </div>
+</div>
+
+<div class="company-footer">
+    Developed by Evokemoments Systems Pvt.Ltd | 2026 All Rights Reserved
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-messaging-compat.js"></script>
+{% endblock %}
+{% block scripts %}
+<script type="text/javascript" src="{% static 'js/mainadmin/login.js' %}?v=1.0.0"></script>
+<script>
+    // Mobile panel switching
+    const mobileContainer = document.getElementById('container');
+
+    const mobileForgot = document.getElementById('mobileForgotTrigger');
+    if (mobileForgot) {
+        mobileForgot.addEventListener('click', function () {
+            mobileContainer.classList.add('right-panel-active');
+        });
+    }
+
+    const mobileBack = document.getElementById('mobileBackToLogin');
+    if (mobileBack) {
+        mobileBack.addEventListener('click', function () {
+            mobileContainer.classList.remove('right-panel-active');
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,272 @@
+/* =====================================================
+   WRAPPER
+===================================================== */
+
+.events-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease both;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.events-header {
+  margin-bottom: 18px;
+}
+
+.events-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2b2623;
+  margin-bottom: 4px;
+}
+
+.events-header p {
+  font-size: 15px;
+  color: #6f625c;
+}
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+.events-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(0,0,0,0.12),
+    transparent
+  );
+  margin-bottom: 28px;
+}
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 26px;
+}
+
+/* =====================================================
+   EVENT CARD (MEMORY TILE)
+===================================================== */
+
+.event-card {
+  background: #fffaf3;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+
+  border: 1px solid rgba(0,0,0,0.06);
+
+  box-shadow:
+    0 22px 36px rgba(0,0,0,0.12),
+    0 6px 12px rgba(0,0,0,0.06);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+
+  animation: cardFadeUp 0.5s ease both;
+}
+
+.event-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 32px 54px rgba(0,0,0,0.18),
+    0 10px 18px rgba(0,0,0,0.08);
+}
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.event-image {
+  position: relative;
+  height: 170px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Fallback (no banner) */
+.event-image.fallback {
+  background:
+    radial-gradient(
+      400px 200px at top center,
+      rgba(212,169,60,0.35),
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      #f3eadf,
+      #efe4d7
+    );
+}
+
+/* Date badge */
+.event-date-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+
+  background: rgba(255,250,243,0.95);
+  backdrop-filter: blur(6px);
+
+  padding: 6px 10px;
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-style: italic;
+  color: #3b2f2a;
+
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+.event-date-end {
+  opacity: 0.85;
+}
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.event-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #2b2623;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* =====================================================
+   STATS (PHOTO COUNT)
+===================================================== */
+
+.event-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #808080;  /* Slightly darker gray */
+}
+
+.stat-icon {
+  font-size: 14px;
+}
+
+.stat-text {
+  font-weight: 500;
+  color: #808080;  /* Slightly darker gray */
+}
+
+/* =====================================================
+   CTA BUTTON
+===================================================== */
+
+.event-cta-btn {
+  background: linear-gradient(135deg, #d9a84c, #c79536);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;  /* Changed from 10px 18px */
+  border-radius: 8px;
+  font-size: 12px;  /* Changed from 13px */
+  font-weight: 600;
+  cursor: pointer;
+  
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  
+  box-shadow: 0 4px 12px rgba(217, 168, 76, 0.25);
+  
+  align-self: flex-start;
+}
+
+.event-cta-btn:hover {
+  background: linear-gradient(135deg, #c79536, #b88a2a);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(217, 168, 76, 0.35);
+}
+
+.event-cta-btn:active {
+  transform: translateY(0);
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.events-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 64px 0;
+
+  color: #6f625c;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 576px) {
+
+  .events-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .event-image {
+    height: 190px;
+  }
+
+  .events-header h1 {
+    font-size: 24px;
+  }
+}

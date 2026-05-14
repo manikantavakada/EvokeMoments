@@ -1,0 +1,281 @@
+{% extends 'base/sidemenu_layout.html' %}
+
+{% load static %}
+
+{% block menu_vendor_css %}
+<link href="{% static 'css/vendors/jquery.multiselect.css' %}" rel="stylesheet" type="text/css" />
+  <link href="/static/css/vendors/bootstrap-datepicker.css" rel="stylesheet" type="text/css"/>
+{% endblock %}
+
+
+{% block menu_content %}
+
+<div class="container-fluid">
+
+  <!-- Page Header Starting -->
+  <div class="row page-header pageHeaderContainer">
+    <div class="col-md col-sm-12">
+      <h5 class="page_heading">Packages</h5>
+    </div>
+    <div class="col-md-auto col-sm-12">
+      <a class="mr-1 p-2 toggleSearchBtn" onclick="toggleSearchContainer()">
+        <i class="fa fa-search fs-18 mt-1"></i>
+      </a>
+      <a class="btn primary-app-btn mr-2" onclick="invokeAddRecordBtnAction()">Add Package</a>
+    </div>
+  </div>
+  <!-- Page Header Ending -->
+
+  <!-- Search Container Starting -->
+  <div class="row d-none searchContainer">
+    <div class="col-12">
+      <div class="row page-header">
+        <div class="col-md col-sm-12">
+          <h6 class="page_heading">Search Packages</h6>
+        </div>
+        <div class="col-md-auto col-sm-12">
+          <a class="btn primary-app-btn mr-2" onclick="invokeAddRecordBtnAction()">Add Package</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group col-md-3 col-sm-6">
+      <input class="form-control table_search_name" type="text" placeholder="Search by package name" maxlength="50">
+    </div>
+
+    <div class="form-group col-md-3 col-sm-6">
+      <input class="form-control table_search_price" type="text" placeholder="Search by price" maxlength="50">
+    </div>
+
+    <div class="form-group col-md-3 col-sm-6">
+      <input class="form-control table_search_max_events" type="text" placeholder="Search by max events" maxlength="50">
+    </div>
+
+    <div class="form-group col-md-3 col-sm-6">
+      <input class="form-control table_search_validity_months" type="text" placeholder="Search by max months" maxlength="50">
+    </div>
+
+    <div class="form-group col-md-3 col-sm-6">
+      <input class="form-control table_search_max_storage_gb" type="text" placeholder="Search by max storage" maxlength="50">
+    </div>
+
+    <div class="form-group col-md-3 col-sm-6">
+      <input class="form-control table_search_max_photos" type="text" placeholder="Search by max photos" maxlength="50">
+    </div>
+
+    <div class="form-group col-md-3 col-sm-6">
+      <input class="form-control table_search_max_users" type="text" placeholder="Search by max users" maxlength="50">
+    </div>
+
+
+    <div class="form-group col-md-3 col-sm-6">
+      <div class="input-group search_date">
+        <input type="text" class="form-control date-field table_search_startdate" placeholder="Created Date To"
+          maxlength="10">
+        <div class="input-group-addon">
+          <span class="datePicker"><i class="far fa-calendar-alt"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group col-md-3 col-sm-6">
+      <div class="input-group search_date">
+        <input type="text" class="form-control date-field table_search_enddate" placeholder="Created Date To"
+          maxlength="10">
+        <div class="input-group-addon">
+          <span class="datePicker"><i class="far fa-calendar-alt"></i></span>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="form-group col-md-3 col-sm-6">
+      <select class="form-control table_search_payment_type">
+        <option value="" selected>Select Currency</option>
+        <option value="INR">INR</option>
+      </select>
+    </div>
+
+
+    <div class="form-group col-md-3 col-sm-6">
+      <select class="form-control table_search_package_status">
+        <option value="" selected>Select status</option>
+        <option value="AC">Active</option>
+        <option value="NA">Inactive</option>
+      </select>
+    </div>
+
+
+    <div class="form-group text-right col-md-12 col-sm-6">
+      <button type="button" class="btn secondary-app-btn mr-2 searchContainerSearchBtn"
+        onclick="searchAction()">Search</button>
+      <button type="button" class="btn secondary-app-btn mr-2" onclick="clearSearchAction()">Clear</button>
+      <button type="button" class="btn secondary-app-btn" onclick="toggleSearchContainer()">Hide</button>
+    </div>
+
+  </div>
+  <!-- Search Container Ending -->
+  <div class="row">
+    <div class="col-12">
+      <div class="table-responsive div_table">
+        <table class="table table-striped table-hover" id="table_content">
+          <thead class="strip">
+            <tr>
+              <th>S.No</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Storage</th>
+              <th>Plane Validity(Months)</th>
+              <th>Max Events</th>
+              <th>Created Date</th>
+              <th>Updated Date</th>
+              <th>Added User</th>
+              <th>Last Update User</th>
+              <th>Status</th>
+              <th style="width: 100px;">Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Structure -->
+<div class="modal fade customModal" id="addRecordModal">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header modalCustomHeader">
+        <h5 class="modal-title recordModalHeading">Add Package</h5>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <form id="recordForm">
+          <div class="row">
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Package Name : <span class="necessaray-fiedls">*</span></label>
+                <input type="text" name="pckg_name" class="form-control mandatoryLocal" data-label="Package Name" placeholder="Enter Package Name" maxlength="50"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Price : <span class="necessaray-fiedls">*</span></label>
+                <input type="text" name="pckg_price" class="form-control mandatoryLocal" data-label="Package Price" placeholder="Enter Package Price" maxlength="50"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                  <label>Currency: <span class="necessaray-fiedls">*</span></label>
+                  <select name="pckg_currency" class="form-control mandatoryLocal" data-label="Select Currency">
+                    <option value="" selected>Select Currency</option>
+                    <option value="INR">INR</option>
+                  </select>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Max Event Limit : <span class="necessaray-fiedls">*</span></label>
+                <input type="text" name="pcgl_max_events" class="form-control mandatoryLocal" data-label="Max Event Limit" placeholder="Enter Max Event Limit" maxlength="50"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Max Months Limit : <span class="necessaray-fiedls">*</span></label>
+                <input type="text" name="pcgl_validity_months" class="form-control mandatoryLocal" data-label="Max Months Limit" placeholder="Enter Max Months Limit" maxlength="50"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Max Storage(GB) : <span class="necessaray-fiedls">*</span></label>
+                <input type="text" name="pcgl_max_storage_gb" class="form-control mandatoryLocal" data-label="Max Storage Limit" placeholder="Enter Max Storage Limit" maxlength="50"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Max Photos : <span class="necessaray-fiedls">*</span></label>
+                <input type="text" name="pcgl_max_photos" class="form-control mandatoryLocal" data-label="Max Photos" placeholder="Enter Max Photos Limit" maxlength="50"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Max Event Users Limit : <span class="necessaray-fiedls">*</span></label>
+                <input type="text" name="pcgl_max_users_per_event" class="form-control mandatoryLocal" data-label="Max Users Limit" placeholder="Enter Max Users Limit" maxlength="50"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Max Admin Users Limit : <span class="necessaray-fiedls">*</span></label>
+                <input type="text" name="pcgl_max_admin_users" class="form-control mandatoryLocal" data-label="Max Admin Users Limit" placeholder="Enter Admin Max Users Limit" maxlength="50"/>
+              </div>
+            </div>
+
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Packages : <span class="necessaray-fiedls">*</span></label>
+
+                <select multiple="multiple" id="features" name="features" class="form-control" data-label="Select Wayzzag Service"  >
+                  {% for fetr in pageData.features %}
+                  <option value="{{ fetr.fetr_id }}">{{ fetr.fetr_name }}</option>
+                  {% endfor %}
+                </select>
+
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Description :</label>
+                <textarea 
+                  class="form-control" 
+                  name="pckg_description" 
+                  rows="3"
+                  maxlength="500"
+                  placeholder="Max 500 characters"
+                  id="pckg_description"></textarea>
+
+                <small class="text-muted float-right">
+                  <span id="descCounter">0</span>/500
+                </small>
+              </div>
+            </div>
+
+            
+
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-success addRecordBtn" onclick="addRecordAction()">Add</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block menu_vendor_scripts %}
+<script src="{% static 'js/vendors/jquery.multiselect.js' %}" type="text/javascript"></script>
+<script src="/static/js/vendors/bootstrap-datepicker.js" type="text/javascript"></script>
+{% endblock %}
+{% block menu_scripts %}
+<script src="{% static 'js/mainadmin/packages.js' %}"></script>
+{% endblock %}

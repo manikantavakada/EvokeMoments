@@ -1,0 +1,510 @@
+{% extends 'base/sidemenu_layout.html' %}
+{% load static %}
+
+{% block menu_vendor_css %}
+<link href="{% static 'css/vendors/bootstrap-datepicker.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'css/tenant/events.css' %}" rel="stylesheet">
+<link href="{% static 'css/tenant/qr_poster_modal.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block menu_content %}
+<div class="container-fluid">
+
+  <!-- ================= PAGE HEADER ================= -->
+  <div class="row page-header pageHeaderContainer">
+    <div class="col-md col-sm-12">
+      <div class="d-flex align-items-center gap-2">
+        <h5 class="page_heading mb-0">Events</h5>
+        <!-- ✅ USAGE BADGE (SEAMLESS) -->
+        <span class="usage-badge" id="usageBadge" style="display: none;"></span>
+      </div>
+    </div>
+    <div class="col-md-auto col-sm-12">
+      <a class="mr-1 p-2 toggleSearchBtn" id="toggleSearchBtn">
+        <i class="fa fa-search fs-18 mt-1"></i>
+      </a>
+      <a class="btn primary-app-btn mr-2" id="addEventBtn">
+        Add Event
+      </a>
+      <button class="btn secondary-app-btn mr-2" id="downloadExcelBtn">
+        Download Excel
+      </button>
+    </div>
+  </div>
+  <!-- ================= PAGE HEADER END ================= -->
+
+  <!-- ================= SEARCH CONTAINER ================= -->
+  <div class="row d-none searchContainer" id="searchContainer">
+
+    <div class="form-group col-md-3 col-sm-6">
+      <input class="form-control"
+             type="text"
+             id="searchEventName"
+             placeholder="Search Event Name"
+             maxlength="200">
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+      <div class="input-group search_date">
+        <input type="text"
+               class="form-control date-field"
+               id="searchStartDate"
+               placeholder="Start From">
+        <div class="input-group-addon">
+          <span class="datePicker">
+            <i class="far fa-calendar-alt"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+      <div class="input-group search_date">
+        <input type="text"
+               class="form-control date-field"
+               id="searchEndDate"
+               placeholder="End To">
+        <div class="input-group-addon">
+          <span class="datePicker">
+            <i class="far fa-calendar-alt"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group col-md-3 col-sm-6">
+      <select class="form-control" id="searchStatus">
+        <option value="">Search by Status</option>
+        <option value="UP">Upcoming</option>
+        <option value="OG">Ongoing</option>
+        <option value="CP">Completed</option>
+      </select>
+    </div>
+
+    <div class="form-group text-right col-md-12 mt-2">
+      <button class="btn secondary-app-btn mr-2" id="searchBtn">Search</button>
+      <button class="btn secondary-app-btn mr-2" id="clearSearchBtn">Clear</button>
+      <button class="btn secondary-app-btn" id="hideSearchBtn">Hide</button>
+    </div>
+
+  </div>
+  <!-- ================= SEARCH CONTAINER END ================= -->
+
+  <!-- ================= EVENTS TABLE ================= -->
+  <div class="row">
+    <div class="col-12">
+      <div class="table-responsive div_table">
+        <table class="table table-striped table-hover" id="eventsTable">
+          <thead class="strip">
+            <tr>
+              <th>S.No</th>
+              <th>Event Name</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Status</th>
+              <th>Photos</th>
+              <th>Photo Access</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- JS will render rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <!-- ================= EVENTS TABLE END ================= -->
+
+</div>
+
+<!-- ================= ADD / EDIT EVENT MODAL ================= -->
+<div class="modal fade customModal" id="eventModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header modalCustomHeader">
+        <div class="d-flex align-items-center gap-2 w-100">
+          <h5 class="modal-title modalHeading" id="eventModalTitle">Add Event</h5>
+          <!-- ✅ SHOW USAGE IN MODAL -->
+          <span class="usage-badge-modal" id="modalUsageBadge" style="display: none;"></span>
+        </div>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="eventForm" enctype="multipart/form-data" novalidate>
+
+          <input type="hidden" name="evnt_id" id="evnt_id">
+
+          <div class="row">
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Event Name <span class="necessaray-fiedls">*</span></label>
+                <input type="text"
+                       name="evnt_name"
+                       id="evnt_name"
+                       class="form-control"
+                       maxlength="255"
+                       required>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label>Status</label>
+              <select name="evnt_status" id="evnt_status" class="form-control">
+                <option value="UP">Upcoming</option>
+                <option value="OG">Ongoing</option>
+                <option value="CP">Completed</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label>Event Start Date <span class="necessaray-fiedls">*</span></label>
+              <div class="input-group search_date">
+                <input type="text"
+                       name="evnt_start"
+                       id="evnt_start"
+                       class="form-control date-field"
+                       placeholder="DD-MM-YYYY"
+                       required>
+                <div class="input-group-addon">
+                  <span class="datePicker">
+                    <i class="far fa-calendar-alt"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label>Event End Date <span class="necessaray-fiedls">*</span></label>
+              <div class="input-group search_date">
+                <input type="text"
+                       name="evnt_end"
+                       id="evnt_end"
+                       class="form-control date-field"
+                       placeholder="DD-MM-YYYY"
+                       required>
+                <div class="input-group-addon">
+                  <span class="datePicker">
+                    <i class="far fa-calendar-alt"></i>
+                  </span>
+                </div>
+              </div>
+              <small id="dateValidationError" class="text-danger d-none">
+                End date must be after or equal to start date
+              </small>
+            </div>
+
+            <div class="col-12 mt-2">
+              <div class="form-group">
+                <label>Description</label>
+                <textarea name="evnt_desc"
+                          id="evnt_desc"
+                          class="form-control"
+                          rows="2"
+                          maxlength="500"
+                          placeholder="Enter event description (Max 500 characters)"></textarea>
+                <small class="form-text text-muted">
+                  <span id="charCount">0</span>/500 characters
+                </small>
+              </div>
+            </div>
+
+            <!-- ================= PHOTO ACCESS SETTINGS ================= -->
+
+            <div id="photoAccessSection" class="d-none">
+
+              <div class="col-12">
+
+                <div class="row">
+
+                  <div class="col-12 mt-3">
+                    <hr>
+                    <h6>Photo Access Settings</h6>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="form-group">
+                      <label>Enable Photo Access</label>
+                      <select name="photo_access_enabled"
+                              id="photo_access_enabled"
+                              class="form-control">
+                        <option value="0">Disabled</option>
+                        <option value="1">Enabled</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="form-group">
+                      <label>Access Start</label>
+                      <input type="text"
+                            name="photo_access_start"
+                            id="photo_access_start"
+                            class="form-control date-field"
+                            placeholder="DD-MM-YYYY">
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="form-group">
+                      <label>Access End</label>
+                      <input type="text"
+                            name="photo_access_end"
+                            id="photo_access_end"
+                            class="form-control date-field"
+                            placeholder="DD-MM-YYYY">
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Banner Image</label>
+                <input type="file"
+                       name="evnt_banner"
+                       id="evnt_banner"
+                       class="form-control-file"
+                       accept="image/*">
+                <small class="form-text text-muted d-block mt-2">
+                  <strong>Recommended Banner Specifications:</strong><br>
+                  • Size: 1920 x 1080 pixels (16:9 ratio)<br>
+                  • Max File Size: 5MB<br>
+                  • Formats: All Image Formats<br>
+                  • Quality: High resolution, no compression artifacts
+                </small>
+                <div id="bannerPreview" class="mt-2 d-none">
+                  <img id="bannerPreviewImg" src="" style="max-width:200px;border-radius:4px;">
+                  <div class="mt-1">
+                    <a href="javascript:void(0)" id="removeBannerBtn" class="text-danger">Remove</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+      <button class="btn btn-secondary" data-dismiss="modal" id="closeEventBtn">
+        Close
+      </button>
+
+      <button class="btn btn-outline-primary d-none" id="editEventBtn">
+        Edit
+      </button>
+
+      <button class="btn btn-success" id="saveEventBtn">
+        Save
+      </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= QR POSTER MODAL ================= -->
+<div class="modal fade customModal" id="qrPosterModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- MODAL HEADER -->
+      <div class="modal-header modalCustomHeader">
+        <div class="d-flex align-items-center gap-2 w-100">
+          <h5 class="modal-title modalHeading" id="qrPosterModalTitle">Generate QR Poster</h5>
+        </div>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+
+      <!-- MODAL BODY -->
+      <div class="modal-body">
+        <form id="qrPosterForm" enctype="multipart/form-data" novalidate>
+
+          <input type="hidden" name="evnt_id" id="qr_evnt_id">
+
+          <!-- ================= SECTION 1: DESIGN OPTIONS ================= -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <label class="form-label fw-600">Design Theme <span class="necessaray-fiedls">*</span></label>
+              <div class="design-options">
+                <div class="design-option-card">
+                  <input type="radio" 
+                         name="design_option" 
+                         id="design_light" 
+                         value="light" 
+                         class="design-radio"
+                         checked>
+                  <label for="design_light" class="design-label">
+                    <div class="design-preview light-preview"></div>
+                    <span class="design-name">Light Mode</span>
+                    <small class="design-desc">Clean & Professional</small>
+                  </label>
+                </div>
+
+                <div class="design-option-card">
+                  <input type="radio" 
+                         name="design_option" 
+                         id="design_dark" 
+                         value="dark"
+                         class="design-radio">
+                  <label for="design_dark" class="design-label">
+                    <div class="design-preview dark-preview"></div>
+                    <span class="design-name">Dark Mode</span>
+                    <small class="design-desc">Modern & Bold</small>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= SECTION 1.5: BANNER OPTION ================= -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <hr>
+              <label class="form-label fw-600">Include Banner <span class="necessaray-fiedls">*</span></label>
+              <div class="banner-option-toggle">
+                <div class="banner-option-card">
+                  <input type="radio" 
+                        name="banner_option" 
+                        id="banner_with" 
+                        value="with" 
+                        class="banner-radio"
+                        checked>
+                  <label for="banner_with" class="banner-option-label">
+                    <span class="banner-option-name">With Banner</span>
+                    <small class="banner-option-desc">Event banner at top</small>
+                  </label>
+                </div>
+
+                <div class="banner-option-card">
+                  <input type="radio" 
+                        name="banner_option" 
+                        id="banner_without" 
+                        value="without"
+                        class="banner-radio">
+                  <label for="banner_without" class="banner-option-label">
+                    <span class="banner-option-name">Without Banner</span>
+                    <small class="banner-option-desc">Full screen header</small>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= SECTION 2: OPTIONAL CLIENT DETAILS ================= -->
+          <div class="row">
+            <div class="col-12">
+              <hr>
+              <h6 class="mb-3">Client Details (Optional)</h6>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Contact Number</label>
+                <input type="tel"
+                       name="contact"
+                       id="qr_contact"
+                       class="form-control"
+                       placeholder="+91-XXXXX XXXXX"
+                       maxlength="20">
+                <small class="form-text text-muted">e.g., +91-9876543210</small>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Venue/Location</label>
+                <input type="text"
+                       name="venue"
+                       id="qr_venue"
+                       class="form-control"
+                       placeholder="e.g., Grand Hotel, Mumbai"
+                       maxlength="100">
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Website</label>
+                <input type="url"
+                       name="website"
+                       id="qr_website"
+                       class="form-control"
+                       placeholder="e.g., www.example.com"
+                       maxlength="100">
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Client Logo</label>
+                <input type="file"
+                       name="client_logo"
+                       id="qr_client_logo"
+                       class="form-control-file"
+                       accept="image/*">
+                <small class="form-text text-muted d-block mt-2">
+                  Max 2MB, PNG/JPG preferred
+                </small>
+                <div id="logoPreview" class="mt-2 d-none">
+                  <img id="logoPreviewImg" src="" style="max-width:100px;max-height:100px;border-radius:4px;">
+                  <div class="mt-1">
+                    <a href="javascript:void(0)" id="removeLogoBtn" class="text-danger" style="font-size:12px;">Remove</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= LIVE PREVIEW ================= -->
+          <div class="row mt-4">
+            <div class="col-12">
+              <hr>
+              <h6 class="mb-3">Preview</h6>
+              <div id="posterPreview" class="poster-preview-container">
+                <div class="poster-preview">
+                  <!-- Preview will be rendered here by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- MODAL FOOTER -->
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-dismiss="modal" id="closeQRPosterBtn">
+          Close
+        </button>
+
+        <button class="btn btn-success" id="downloadQRPosterBtn">
+          <i class="fa fa-download"></i> Download Poster
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- ================= QR POSTER MODAL END ================= -->
+
+{% endblock %}
+
+{% block menu_vendor_scripts %}
+<script src="{% static 'js/vendors/bootstrap-datepicker.js' %}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+{% endblock %}
+
+{% block menu_scripts %}
+<script src="{% static 'js/tenant/events.js' %}"></script>
+<script src="{% static 'js/tenant/qr_poster_modal.js' %}"></script>
+{% endblock %}

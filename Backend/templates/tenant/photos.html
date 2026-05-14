@@ -1,0 +1,391 @@
+{% extends 'base/sidemenu_layout.html' %}
+{% load static %}
+
+{% block menu_vendor_css %}
+<link href="{% static 'css/vendors/bootstrap-datepicker.css' %}" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+{% endblock %}
+
+{% block menu_css %}
+<link href="{% static 'css/tenant/photos.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block menu_content %}
+<div class="container-fluid">
+
+  <!-- ================= PAGE HEADER ================= -->
+  <div class="row page-header">
+    <div class="col-md col-sm-12">
+      <h5 class="page_heading">Manage Event Photos</h5>
+    </div>
+    <div class="col-md-auto col-sm-12">
+      <a class="mr-1 p-2 toggleSearchBtn" id="toggleSearchBtn">
+        <i class="fa fa-search fs-18 mt-1"></i>
+      </a>
+    </div>
+  </div>
+  <!-- ================= PAGE HEADER END ================= -->
+
+  <!-- ================= STORAGE & PHOTOS INDICATOR ================= -->
+  <div class="row mb-3">
+    <div class="col-12">
+      <div id="storageIndicator" style="display: none;">
+        <div class="storage-card">
+          
+          <!-- Storage Section -->
+          <div class="usage-section">
+            <div class="usage-header">
+              <span class="usage-label">Storage Usage</span>
+              <span class="usage-value" id="storageText">0/100 GB</span>
+            </div>
+            <div class="usage-bar-container">
+              <div class="usage-bar" id="storageBar"></div>
+            </div>
+          </div>
+
+          <!-- Photos Section -->
+          <div class="usage-section">
+            <div class="usage-header">
+              <span class="usage-label">Photos Used</span>
+              <span class="usage-value" id="photosText">0/1000</span>
+            </div>
+            <div class="usage-bar-container">
+              <div class="usage-bar" id="photosBar"></div>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="storage-message" id="storageMessage" style="display: none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FILTER BAR ================= -->
+  <!-- ================= SEARCH CONTAINER ================= -->
+  <div class="row d-none searchContainer" id="searchContainer">
+
+    <div class="form-group col-md-4 col-sm-6">
+      <input class="form-control"
+             type="text"
+             id="searchEventName"
+             placeholder="Search Event Name"
+             maxlength="200">
+    </div>
+
+    <div class="col-md-4 col-sm-6">
+      <div class="input-group search_date">
+        <input type="text"
+               class="form-control date-field"
+               id="searchStartDate"
+               placeholder="Start From">
+        <div class="input-group-addon">
+          <span class="datePicker">
+            <i class="far fa-calendar-alt"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6">
+      <div class="input-group search_date">
+        <input type="text"
+               class="form-control date-field"
+               id="searchEndDate"
+               placeholder="End To">
+        <div class="input-group-addon">
+          <span class="datePicker">
+            <i class="far fa-calendar-alt"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group text-right col-md-12 mt-2">
+      <button class="btn secondary-app-btn mr-2" id="searchBtn">Search</button>
+      <button class="btn secondary-app-btn mr-2" id="clearSearchBtn">Clear</button>
+      <button class="btn secondary-app-btn" id="hideSearchBtn">Hide</button>
+    </div>
+
+  </div>
+  <!-- ================= SEARCH CONTAINER END ================= -->
+
+  <!-- Events list (initial screen) -->
+  <div class="row mb-3" id="eventsListContainer">
+    <div class="col-12">
+      <div class="table-responsive div_table">
+        <table class="table table-striped table-hover" id="eventsTablePhotos">
+          <thead class="strip">
+            <tr>
+              <th>S.No</th>
+              <th>Event Name</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- JS will render rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-none" id="filterBar">
+
+    <!-- Hidden event select kept for JS compatibility -->
+    <select id="eventSelect" class="d-none">
+      <option value="">Select Event</option>
+    </select>
+
+    <!-- HEADER: Back button + Breadcrumb -->
+    <div class="row mb-4 pb-3 breadcrumb-section">
+      <div class="col-12">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-outline-secondary btn-sm" id="backToEventsBtn" style="display:none;">
+            ← Back to events
+          </button>
+          <span class="text-muted" id="eventBreadcrumb" style="display:none; border-left: 1px solid #ddd; padding-left: 16px;">
+            Photos > <strong id="eventNameBreadcrumb">Event Name</strong>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS: Event Photos / Common Photos -->
+    <div class="row">
+      <div class="col-12">
+        <ul class="nav nav-tabs photos-tabs" role="tablist" id="photosTabs">
+          <li class="nav-item" role="presentation">
+            <a class="nav-link active" id="tab-event-photos" data-tab="event" href="javascript:void(0)">Event Photos</a>
+          </li>
+          <li class="nav-item" role="presentation">
+            <a class="nav-link" id="tab-common-photos" data-tab="common" href="javascript:void(0)">Common Photos</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="row mt-3">
+      <div class="col-12">
+        <div class="d-flex align-items-center justify-content-center gap-3 flex-wrap action-inline-bar">
+
+          <button class="btn btn-outline-secondary" id="uploadPhotosBtn">
+            + Upload
+          </button>
+
+          <button class="btn btn-outline-secondary d-none" id="downloadPhotosBtn">
+            ↓ Download
+          </button>
+
+          <button class="btn btn-outline-danger d-none" id="bulkDeleteBtn">
+            🗑 Delete
+          </button>
+
+          <button class="btn btn-outline-secondary ms-auto" id="refreshPhotosBtn">
+            ⟳ Refresh
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+
+  <!-- ================= UPLOAD PANEL (Modal Overlay) ================= -->
+  <div id="uploadBox" class="upload-modal d-none" role="dialog" aria-modal="true">
+    <div class="upload-modal-backdrop"></div>
+    <div class="upload-modal-dialog">
+      <div class="card">
+
+        <!-- Header -->
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <strong>Upload Photos</strong>
+          <button class="btn btn-sm btn-outline-secondary" id="cancelUploadBtn">
+            Close
+          </button>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body">
+
+          <!-- File input (photos) -->
+          <input type="file"
+                id="photoInputFiles"
+                multiple
+                accept="image/*"
+                class="d-none">
+
+            <!-- Category selector moved inside upload modal -->
+            <div class="mb-3" id="categoryBlock">
+              <label>Photo Category</label>
+              <select class="form-control" id="categoryField">
+                <option value="">Select Category</option>
+              </select>
+              <div class="d-none mt-1" id="customCategoryBox">
+                <input type="text" id="customCategoryInput" class="form-control" placeholder="Or enter a new category">
+              </div>
+            </div>
+
+            <!-- Upload Specs Note -->
+            <div class="upload-specs mb-3">
+              <h6>Upload Requirements</h6>
+              <ul>
+                <li><strong>Formats:</strong> All Image Formats</li>
+                <li><strong>Limit:</strong> Maximum 500 photos per upload session</li>
+              </ul>
+            </div>
+
+          <!-- Folder input -->
+          <input type="file"
+                id="photoInputFolder"
+                webkitdirectory
+                directory
+                accept="image/*"
+                class="d-none">
+
+          <div class="upload-placeholder text-center mb-3">
+            <button class="btn btn-outline-primary mr-2" id="uploadFilesBtn">
+              Upload Photos
+            </button>
+            <button class="btn btn-outline-secondary" id="uploadFolderBtn">
+              Upload Folder
+            </button>
+          </div>
+
+          <!-- FILE COUNT DISPLAY (NEW) -->
+          <div class="alert alert-info d-none" id="fileCountAlert">
+            <div class="d-flex align-items-center justify-content-between">
+              <div>
+                <h6 class="mb-1">📁 Selected: <strong id="fileCountText">0</strong> photos</h6>
+                <small class="text-muted">⏳ Ready to upload</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview grid (COMMENTED OUT - Production version uses file count only) -->
+          <!-- <div class="row" id="uploadPreview"></div> -->
+
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer text-right">
+          <div class="progress mb-2 d-none" id="uploadProgressWrapper">
+            <div class="progress-bar progress-bar-striped progress-bar-animated"
+                id="uploadProgressBar"
+                role="progressbar"
+                style="width: 0%">
+              0%
+            </div>
+          </div>
+          <button class="btn btn-success" id="startUploadBtn" disabled>
+            Start Upload
+          </button>
+          <button class="btn btn-outline-secondary" id="cancelUploadBtnFooter">
+            Cancel
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= DOWNLOAD PROGRESS MODAL ================= -->
+  <div id="downloadProgressModal" class="upload-modal d-none" role="dialog" aria-modal="true">
+    <div class="upload-modal-backdrop"></div>
+    <div class="upload-modal-dialog">
+      <div class="card">
+
+        <!-- Header -->
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <strong>Downloading Photos</strong>
+          <button class="btn btn-sm btn-outline-secondary" id="closeDownloadModalBtn">
+            Close
+          </button>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body text-center">
+          <div class="mb-4">
+            <h6 id="downloadCountText" class="text-muted">Preparing download...</h6>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="progress mb-3" style="height: 24px;">
+            <div class="progress-bar progress-bar-striped progress-bar-animated"
+                id="downloadProgressBar"
+                role="progressbar"
+                style="width: 0%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">
+              0%
+            </div>
+          </div>
+
+          <!-- Status Text -->
+          <p id="downloadStatusText" class="text-muted small">
+            <i class="fa fa-cloud-download"></i> Downloading in background...
+          </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer text-center">
+          <button class="btn btn-outline-secondary" id="closeDownloadModalBtnFooter">
+            Close & Continue
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DOWNLOAD STATUS BADGE (Persistent) ================= -->
+  <div id="downloadStatusBadge" class="download-status-badge d-none">
+    <div class="badge-content">
+      <span id="badgeText">📥 0/0</span>
+    </div>
+  </div>
+
+  <!-- ================= SKELETON LOADERS ================= -->
+  <div class="row mt-3" id="skeletonContainer">
+    <!-- Skeleton boxes generated here -->
+  </div>
+
+  <!-- ================= PHOTOS GRID ================= -->
+  <div class="row mt-3" id="photosGrid">
+    <!-- Photos injected here -->
+  </div>
+
+  <!-- ================= EMPTY STATE ================= -->
+  <div class="row mt-5 mb-5" id="emptyPhotosState" style="display: none;">
+    <div class="col-12">
+      <div class="empty-state-container">
+        <div class="empty-state-icon-wrapper">
+          <i class="fa fa-images empty-state-icon"></i>
+        </div>
+        <h5 class="mt-4 text-dark font-weight-600">No Photos Found</h5>
+        <p class="text-muted mt-2">We couldn't find any photos here yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4" id="loadMoreContainer">
+    <div class="col-12 text-center">
+      <button class="btn btn-outline-secondary d-none" id="loadMoreBtn">
+        Load more photos
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block menu_vendor_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+{% endblock %}
+
+{% block menu_scripts %}
+<script src="{% static 'js/tenant/photos.js' %}"></script>
+{% endblock %}

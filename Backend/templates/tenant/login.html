@@ -1,0 +1,76 @@
+{% extends 'base/base.html' %}
+
+{% load static %}
+
+{% block css %}
+<link href="{% static 'css/admin/login.css' %}" rel="stylesheet">
+
+<!-- firebase scripts -->
+<!-- <script src="https://www.gstatic.com/firebasejs/8.6.3/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.6.3/firebase-analytics.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.6.3/firebase-messaging.js"></script> -->
+<!-- <script src="/static/js/firebase-messaging-sw.js"></script> -->
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="login-wrapper">
+  <div class="container" id="container">
+
+      <!-- FORGOT PASSWORD -->
+      <div class="form-container forgot-container">
+          <form action="#">
+              <h1>Forgot Password?</h1>
+              <span>Enter your email to reset your password</span>
+              <input type="email" placeholder="Email" required>
+              <button>Send Reset Link</button>
+          </form>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="form-container login-container">
+          <form id="loginForm" method="post">
+              <h1>Login</h1>
+
+              <div class="social-container">
+                  <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+                  <a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+                  <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+
+              <span>or use your account</span>
+              <input type="text" placeholder="Email" class="mandatoryLocal" name="username" required>
+              <input type="password" placeholder="Password" class="mandatoryLocal" name="password" required>
+              <a href="#" id="forgot-trigger">Forgot your password?</a>
+              <button type="submit" onclick="loginBtnAction(this)">Login</button>
+          </form>
+      </div>
+
+      <!-- OVERLAY -->
+      <div class="overlay-container">
+          <div class="overlay">
+
+              <div class="overlay-panel overlay-left">
+                  <h1>Back to Login</h1>
+                  <p>Sign in again using your credentials</p>
+                  <button class="ghost" id="backToLogin">Login</button>
+              </div>
+
+              <div class="overlay-panel overlay-right">
+                  <h1>Forgot Password?</h1>
+                  <p>No worries! Reset it in seconds 👇</p>
+                  <button class="ghost" id="forgotBtn">Reset</button>
+              </div>
+
+          </div>
+      </div>
+
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script type="text/javascript" src="{% static 'js/tenant/login.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends 'public/userlogin_base.html' %}
+
+{% load static %}
+{% block css %}
+<link href="{% static 'css/public/event_user_login.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+
+<section>
+    <div class="container">
+      <div class="user signinBx">
+
+        <div class="imgBx">
+          <div class ='log_image'>
+            <img src="/static/images/logos/p2c_reverse_logo.png" alt="" />
+          </div>
+        </div>
+        
+        <div class="formBx">
+          
+          <!-- Logo above Sign In -->
+          
+
+          <form id = 'eventUserLogin'>
+
+            <div class="form-logo">
+              <img src="/static/images/logos/P2c-logo-for-website.png" alt="Logo">
+            </div>
+
+            <h2>Sign In</h2>
+
+            <input type="text" name="email" placeholder="Username" />
+            <input type="password" name="password" placeholder="Password" />
+            <input type="button" name="" onclick="eventUserLogin()" value="Login" />
+            
+            <div class="social-container">
+              <a href="{% url 'google_login' %}" class="google-btn">
+                <i class="fab fa-google"></i>
+                <span>Sign in with Google</span>
+              </a>
+            </div>
+
+            <div class="social-container">
+              <a href="{% url 'outlook_login' %}" class="google-btn">
+                <i class="fab fa-microsoft"></i>
+                <span>Sign in with Microsoft Outlook</span>
+              </a>
+            </div>
+
+            <p class="signup">
+              Don't have an account ?
+              <a href="#" onclick="toggleForm();">Sign Up.</a>
+            </p>
+          </form>
+        </div>
+
+      </div>
+      <div class="user signupBx">
+        <div class="formBx">
+          <form id ='eventUserRegistration'>
+            <h2>Create an account</h2>
+            <!-- <input type="text" name="" placeholder="Username" /> -->
+            <input type="text" class = "mandatoryLocal" name="first_name" placeholder="First Name" />
+            <input type="text" class = "mandatoryLocal" name="last_name" placeholder="Last Name" />
+            <input type="text" class = "mandatoryLocal" name="phone" placeholder="Phone Number" />
+            <input type="email" class = "mandatoryLocal" name="email" placeholder="Email Address" />
+            <input type="password" class = "mandatoryLocal" name="password" placeholder="Create Password" />
+            <input type="password" class = "mandatoryLocal" name="password_confirm" placeholder="Confirm Password" />
+            <input type="button" class = "mandatoryLocal" name="" onclick="eventUserRegistration()" value="Sign Up" />
+            
+            <p class="signup">
+              Already have an account ?
+              <a href="#" onclick="toggleForm();">Sign in.</a>
+            </p>
+
+            <div class="social-container">
+              <a href="{% url 'google_login' %}" class="google-btn">
+                <i class="fab fa-google"></i>
+                <span>Sign up with Google</span>
+              </a>
+            </div>
+
+            <div class="social-container">
+              <a href="{% url 'outlook_login' %}" class="google-btn">
+                <i class="fab fa-microsoft"></i>
+                <span>Sign up with Microsoft Outlook</span>
+              </a>
+            </div>
+
+          </form>
+        </div>
+
+        <div class="imgBx">
+          <div class ='log_image'>
+            <img src="/static/images/logos/evomomentsframe_logo.png" alt="" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+</section>
+
+<script>
+  // var pageData = {{ result| safe }};
+  // if(!isInvalidString(pageData)){
+  //    // Run the exact same logic as your AJAX success
+  //   addEventUserSession(result);
+  //   show_StatusModal(result.message, result.status);
+  //   // Small delay to let modal show, then redirect
+  //   setTimeout(() => {
+  //       window.location.href = result.redirect_url;
+  //   }, 1500);  // 1.5 seconds — adjust as needed
+  // }
+</script>
+
+{% endblock %}
+
+{% block scripts %}
+<script type="text/javascript" src="{% static 'js/public/event_user_login.js' %}?v=1.3"></script>
+{% endblock %}

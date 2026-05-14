@@ -1,0 +1,124 @@
+{% extends 'base/sidemenu_layout.html' %}
+{% load static %}
+
+{% block menu_vendor_css %}
+<link href="{% static 'css/tenant/photo_categories.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block menu_content %}
+<div class="container-fluid">
+  <div class="row page-header pageHeaderContainer">
+    <div class="col-md col-sm-12">
+      <h5 class="page_heading">Photo Categories</h5>
+    </div>
+    <div class="col-md-auto col-sm-12">
+      <a class="mr-1 p-2 toggleSearchBtn" id="toggleSearchBtn">
+        <i class="fa fa-search fs-18 mt-1"></i>
+      </a>
+      <a class="btn primary-app-btn mr-2" id="addCategoryBtn">
+        Add Category
+      </a>
+    </div>
+  </div>
+
+  <div class="row d-none searchContainer" id="searchContainer">
+
+    <div class="form-group col-md-4 col-sm-6">
+      <input class="form-control"
+             type="text"
+             id="searchCategoryName"
+             placeholder="Search Category Name"
+             maxlength="150">
+    </div>
+
+    <div class="form-group text-right col-md-12 mt-2">
+      <button class="btn secondary-app-btn mr-2" id="searchBtn">Search</button>
+      <button class="btn secondary-app-btn mr-2" id="clearSearchBtn">Clear</button>
+      <button class="btn secondary-app-btn" id="hideSearchBtn">Hide</button>
+    </div>
+
+  </div>
+ 
+  <div class="row">
+    <div class="col-12">
+      <div class="table-responsive div_table">
+        <table class="table table-striped table-hover" id="photoCategoryTable">
+          <thead class="strip">
+            <tr>
+              <th>S.No</th>
+              <th>Category Name</th>
+              <th>Created At</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- JS will render -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+
+<div class="modal fade customModal" id="categoryModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header modalCustomHeader">
+        <h5 class="modal-title modalHeading" id="categoryModalTitle">
+          Add Category
+        </h5>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+
+        <form id="categoryForm" novalidate>
+
+          <input type="hidden" id="pcat_id" name="pcat_id">
+
+          <div class="form-group">
+            <label>
+              Category Name
+              <span class="necessaray-fiedls">*</span>
+            </label>
+            <input type="text"
+                   id="pcat_name"
+                   name="pcat_name"
+                   class="form-control"
+                   maxlength="100"
+                   required>
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button class="btn btn-secondary" data-dismiss="modal">
+          Close
+        </button>
+
+        <button class="btn btn-outline-primary d-none" id="editCategoryBtn">
+          Edit
+        </button>
+
+        <button class="btn btn-success" id="saveCategoryBtn">
+          Save
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
+
+{% block menu_scripts %}
+<script src="{% static 'js/tenant/photo_categories.js' %}"></script>
+{% endblock %}

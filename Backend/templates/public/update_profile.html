@@ -1,0 +1,103 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}Your Profile | EvomomentsFrame{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/public/update_profile.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="onboarding-viewport">
+
+  <div class="onboarding-card attendee-card">
+
+    <!-- 🔙 Context navigation -->
+    <a href="/eventuser/attendedevents/" class="back-link" id="backToEvents" data-requires-photo="true">
+      ← Back to events
+    </a>
+
+    <!-- Header -->
+    <h1 class="title">Your Profile</h1>
+    <p class="subtitle">
+      Manage your profile photo used to identify you in event photos.
+    </p>
+
+    <!-- ================= PROFILE PHOTO FORM ================= -->
+    <form id="attendeeRegisterForm" enctype="multipart/form-data">
+
+      <!-- Hidden file input (single source of truth) -->
+      <input
+        type="file"
+        id="face_photo"
+        name="face_photo"
+        accept="image/*"
+      >
+
+      <!-- ================= PHOTO PREVIEW ================= -->
+      <div class="face-upload-wrapper">
+
+        <!-- Click → opens action modal -->
+        <div id="facePreview" class="face-upload-box">
+          <div class="upload-placeholder">
+            <i class="bi bi-camera"></i>
+            <span>Tap to update photo</span>
+          </div>
+        </div>
+
+        <!-- Discoverable actions (same flow as modal) -->
+        <div class="photo-actions">
+          <button
+            type="button"
+            id="takePhotoBtn"
+            class="btn btn-light btn-sm"
+          >
+            <i class="bi bi-camera-video"></i>
+            Take photo
+          </button>
+
+          <!-- <button
+            type="button"
+            id="uploadPhotoBtn"
+            class="btn btn-light btn-sm"
+          >
+            <i class="bi bi-upload"></i>
+            Upload
+          </button> -->
+        </div>
+
+        <div class="upload-hint">
+          Clear face · Good lighting · No filters
+        </div>
+
+      </div>
+
+      <!-- ================= SAVE ================= -->
+      <button type="submit" class="btn btn-primary w-100 continue-btn">
+        Save photo
+      </button>
+
+      <!-- Secondary navigation -->
+      <div class="profile-secondary-actions">
+        <a
+          href="/eventuser/attendedevents/"
+          class="btn btn-outline-secondary w-100"
+          id="viewEventsBtn"
+          data-requires-photo="true"
+        >
+          View Events
+        </a>
+      </div>
+
+    </form>
+
+  </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/public/update_profile.js' %}" type="module"></script>
+{% endblock %}

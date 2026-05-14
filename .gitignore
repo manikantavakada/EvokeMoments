@@ -1,0 +1,5 @@
+Backend/firebase/firebase-credentials.json
+.env
+**/__pycache__/
+**/node_modules/
+**/venv/

@@ -1,0 +1,1369 @@
+/* =====================================================
+   PHOTOS VIEWPORT (WARM GALLERY)
+===================================================== */
+
+.photos-viewport {
+  width: 100%;
+  padding: 16px;
+  padding-bottom: 180px;
+
+  background:
+    radial-gradient(
+      1000px 480px at top center,
+      rgba(212,169,60,0.16),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      #f6f1eb 0%,
+      #efe7dc 100%
+    );
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.photos-header {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.photos-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2b2623;
+  margin-bottom: 4px;
+}
+
+.photos-header p {
+  font-size: 14px;
+  color: #6f625c;
+}
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .photos-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .photos-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .photos-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+}
+
+/* =====================================================
+   PHOTO CARD
+===================================================== */
+
+.photo-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fffaf3;
+
+  border: 1px solid rgba(0,0,0,0.06);
+
+  box-shadow:
+    0 18px 30px rgba(0,0,0,0.12),
+    0 6px 12px rgba(0,0,0,0.06);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+
+  animation: photoFadeUp 0.45s ease both;
+  aspect-ratio: 1 / 1;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (hover: hover) {
+  .photo-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 28px 48px rgba(0,0,0,0.18),
+      0 10px 18px rgba(0,0,0,0.08);
+  }
+}
+
+.photo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: rgba(107,142,78,0.32);
+  opacity: 0;
+
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.photo-card.selected::after {
+  opacity: 1;
+}
+
+.photo-download {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+
+  border-radius: 50%;
+  background: rgba(255,250,243,0.95);
+  border: 1px solid rgba(0,0,0,0.12);
+
+  color: #2b2623;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 15px;
+  z-index: 6;
+
+  box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.photo-download:hover {
+  background: #6b8e4e;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.photo-download.downloading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.photos-empty {
+  text-align: center;
+  margin-top: 90px;
+  color: #6f625c;
+}
+
+.photos-empty i {
+  font-size: 38px;
+  margin-bottom: 10px;
+  color: #9a8f88;
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes photoFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   BACK NAVIGATION
+===================================================== */
+
+.photos-nav {
+  margin-bottom: 8px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+
+  padding: 6px 10px;
+  border-radius: 10px;
+
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.back-link i {
+  font-size: 16px;
+}
+
+.back-link:hover {
+  background: rgba(0,0,0,0.05);
+  color: var(--text-primary);
+  transform: translateX(-2px);
+}
+
+/* =====================================================
+   FANCYBOX Z-INDEX FIX
+===================================================== */
+
+.fancybox__container {
+  z-index: 2000 !important;
+}
+
+body.fancybox-active .attendee-header {
+  visibility: hidden;
+}
+
+/* =====================================================
+   FACE SEARCH LOADER
+===================================================== */
+
+.face-search-loader {
+  width: 100%;
+  margin-top: 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.loader-card {
+  text-align: center;
+  max-width: 280px;
+  animation: fadeUpSoft 0.6s ease;
+}
+
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scan-ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 18px;
+
+  border-radius: 50%;
+  border: 2px solid rgba(107,142,78,0.35);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.scan-ring i {
+  font-size: 44px;
+  color: #6b8e4e;
+  z-index: 2;
+}
+
+.scan-line {
+  position: absolute;
+  top: -40%;
+  left: 0;
+  width: 100%;
+  height: 40%;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(107,142,78,0.35),
+    transparent
+  );
+
+  animation: scanMove 2.4s ease-in-out infinite;
+}
+
+@keyframes scanMove {
+  0%   { top: -40%; }
+  50%  { top: 100%; }
+  100% { top: 100%; }
+}
+
+.loader-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2b2623;
+  margin-bottom: 6px;
+}
+
+.loader-card p {
+  font-size: 14px;
+  color: #6f625c;
+}
+
+.floating-frames {
+  position: relative;
+  margin-top: 14px;
+  height: 18px;
+}
+
+.floating-frames span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: rgba(107,142,78,0.45);
+
+  animation: floatFrames 1.8s ease-in-out infinite;
+}
+
+.floating-frames span:nth-child(1) { left: 0; animation-delay: 0s; }
+.floating-frames span:nth-child(2) { left: 18px; animation-delay: 0.3s; }
+.floating-frames span:nth-child(3) { left: 36px; animation-delay: 0.6s; }
+
+@keyframes floatFrames {
+  0%   { opacity: 0.2; transform: translateY(0); }
+  50%  { opacity: 1; transform: translateY(-6px); }
+  100% { opacity: 0.2; transform: translateY(0); }
+}
+
+/* =====================================================
+   PHOTO TABS
+===================================================== */
+
+.photos-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.photos-tab {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+
+  background: transparent;
+  border: none;
+
+  font-size: 14px;
+  font-weight: 500;
+  color: #6f625c;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.photos-tab.active {
+  color: #2b2623;
+  border-bottom-color: #6b8e4e;
+  background: transparent;
+}
+
+.photos-tab:hover {
+  color: #2b2623;
+}
+
+/* =====================================================
+   FILTER FAB BUTTON
+===================================================== */
+
+.filter-fab {
+  position: relative;
+  margin-left: auto;
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: #f3ece2;
+  color: #2b2623;
+  font-size: 13px;
+  font-weight: 500;
+  /* box-shadow: 0 2px 8px rgba(0,0,0,0.08); */
+  z-index: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-fab:hover {
+  background: #f9f6f0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.filter-fab i {
+  font-size: 14px;
+}
+
+/* =====================================================
+   FILTER GROUPS & SECTIONS
+===================================================== */
+
+.filter-group {
+  margin-bottom: 18px;
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+}
+
+.filter-label {
+  font-size: 13px;
+  color: #6f625c;
+  margin-bottom: 6px;
+  margin-top: 0;
+}
+
+/* =====================================================
+   FILTER SWITCH (TOGGLE)
+===================================================== */
+
+.filter-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #2b2623;
+  cursor: pointer;
+}
+
+.filter-switch input {
+  display: none;
+}
+
+.filter-switch span {
+  width: 42px;
+  height: 22px;
+  background: #ccc;
+  border-radius: 30px;
+  position: relative;
+  transition: background 0.3s ease;
+  flex-shrink: 0;
+}
+
+.filter-switch span::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: left 0.3s ease;
+}
+
+.filter-switch input:checked + span {
+  background: #6b8e4e;
+}
+
+.filter-switch input:checked + span::after {
+  left: 22px;
+}
+
+/* =====================================================
+   FILTER SECTION TOGGLE (COLLAPSIBLE)
+===================================================== */
+
+.filter-section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  padding: 10px 0;
+
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2b2623;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.filter-section-toggle:hover {
+  color: #6b8e4e;
+}
+
+.toggle-arrow {
+  display: inline-block;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.toggle-arrow.active {
+  transform: rotate(-180deg);
+}
+
+.filter-section-content {
+  overflow: hidden;
+  max-height: 500px;
+}
+
+/* =====================================================
+   FILTER CHECKBOXES
+===================================================== */
+
+.filter-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-left: 8px;
+}
+
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #2b2623;
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.filter-checkbox input {
+  display: none;
+}
+
+.filter-checkbox span {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #ccc;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.filter-checkbox span::after {
+  content: "✓";
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.filter-checkbox input:checked + span {
+  background: #6b8e4e;
+  border-color: #6b8e4e;
+}
+
+.filter-checkbox input:checked + span::after {
+  opacity: 1;
+}
+
+.filter-checkbox:hover span {
+  border-color: #6b8e4e;
+}
+
+/* =====================================================
+   FILTER DATES
+===================================================== */
+
+.filter-dates {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+
+.filter-dates input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: #fffaf3;
+  font-size: 13px;
+}
+
+.filter-dates input:focus {
+  outline: none;
+  border-color: #6b8e4e;
+  box-shadow: 0 0 0 3px rgba(107,142,78,0.1);
+}
+
+/* =====================================================
+   FILTER ACTIONS
+===================================================== */
+
+.filter-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.filter-clear-btn {
+  flex: 1;
+  background: #eee;
+  border: none;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2b2623;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.filter-clear-btn:hover {
+  background: #ddd;
+}
+
+.filter-apply-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 14px;
+
+  background: linear-gradient(135deg,#6b8e4e,#8fae63);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+
+  box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.filter-apply-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+}
+
+/* =====================================================
+   FILTER OVERLAY (DRAWER)
+===================================================== */
+
+.filter-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(4px);
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+
+  z-index: 1200;
+}
+
+.filter-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =====================================================
+   FILTER DRAWER (BOTTOM SLIDE-UP)
+===================================================== */
+
+.filter-drawer {
+  position: fixed;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  max-height: 85vh;
+
+  background: #fffaf3;
+  border-radius: 28px 28px 0 0;
+
+  padding: 18px;
+
+  box-shadow: 0 -20px 50px rgba(0,0,0,0.35);
+
+  transition: bottom 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 1300;
+
+  overflow-y: auto;
+}
+
+.filter-drawer.active {
+  bottom: 0;
+}
+
+.filter-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.filter-drawer-header h4 {
+  font-size: 18px;
+  color: #2b2623;
+  margin: 0;
+}
+
+.filter-drawer-header button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #2b2623;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: color 0.2s ease;
+}
+
+.filter-drawer-header button:hover {
+  color: #6b8e4e;
+}
+
+/* =====================================================
+   PHOTO CARD SELECTED
+===================================================== */
+
+.photo-card.selected {
+  outline: 2px solid #6b8e4e;
+  outline-offset: -2px;
+}
+
+/* =====================================================
+   PHOTO TAG BADGES
+===================================================== */
+
+.photo-tags {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  z-index: 4;
+}
+
+.photo-tag-pill {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+
+  border-radius: 14px;
+
+  background: rgba(59,47,42,0.85);
+  color: #fffaf3;
+
+  backdrop-filter: blur(4px);
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  pointer-events: none;
+
+  animation: tagFadeIn 0.25s ease;
+}
+
+@keyframes tagFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   PHOTO SELECT BUTTON
+===================================================== */
+
+.photo-select-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.85);
+
+  background: rgba(0,0,0,0.25);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: transparent;
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  z-index: 7;
+
+  transition: all 0.2s ease;
+}
+
+.photo-select-btn:hover {
+  background: rgba(107,142,78,0.8);
+  border-color: #6b8e4e;
+}
+
+.photo-card.selected .photo-select-btn {
+  background: #6b8e4e;
+  border-color: #6b8e4e;
+  color: #fff;
+}
+
+.photo-card:hover::after {
+  opacity: 0.12;
+}
+
+/* =====================================================
+   TAG ACTION BAR
+===================================================== */
+
+.tag-action-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 16px;
+
+  background: #3b2f2a;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: 680px;
+  justify-content: space-between;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  z-index: 1500;
+}
+
+.tag-action-bar select {
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.2);
+  background: #fff;
+  color: #2b2623;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tag-action-bar button {
+  padding: 0 14px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: #6b8e4e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: 110px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.2s ease;
+}
+
+.tag-action-bar button:hover {
+  background: #5a7a43;
+  transform: translateY(-1px);
+}
+
+.tag-action-bar button.danger {
+  background: linear-gradient(135deg, #c0392b, #e74c3c);
+}
+
+.tag-action-bar button.danger:hover {
+  transform: translateY(-1px);
+}
+
+.tag-action-bar button.secondary {
+  background: #fffaf3;
+  color: #2b2623;
+}
+
+.tag-action-bar button.secondary:hover {
+  background: #f0ebe3;
+}
+
+.selected-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+}
+
+.selected-count {
+  font-size: 13px;
+  opacity: 0.85;
+  white-space: nowrap;
+  margin-right: 8px;
+}
+
+.actionbar-close {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 18px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+
+  opacity: 0.85;
+
+  transition: all 0.2s ease;
+  border: none;
+  padding: 0;
+}
+
+.actionbar-close:hover {
+  background: rgba(255,255,255,0.22);
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+
+  .tag-action-bar {
+    width: calc(100% - 24px);
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px 12px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+
+  .tag-action-bar select {
+    padding: 6px 8px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .selected-row {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  .selected-count {
+    flex: 1;
+    text-align: center;
+    margin-right: 0;
+    font-size: 12px;
+  }
+
+  .tag-action-bar button {
+    width: 48%;
+    min-width: unset;
+    height: 36px;
+    padding: 0 10px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+
+  .actionbar-close {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+
+}
+
+@media (min-width: 601px) {
+
+  .tag-action-bar {
+    flex-wrap: nowrap;
+  }
+
+  .selected-row {
+    width: auto;
+  }
+
+}
+
+/* =====================================================
+   PREMIUM MODALS
+===================================================== */
+
+.pf-modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 2000;
+}
+
+.pf-modal {
+  background: #fffaf3;
+  border-radius: 22px;
+
+  padding: 20px;
+  width: calc(100% - 40px);
+  max-width: 380px;
+
+  animation: modalPop 0.25s ease;
+}
+
+.pf-modal h4 {
+  font-size: 18px;
+  color: #2b2623;
+  margin-bottom: 6px;
+  margin-top: 0;
+}
+
+.modal-subtext {
+  font-size: 13px;
+  color: #6f625c;
+  margin-bottom: 14px;
+  margin-top: 0;
+}
+
+.pf-modal input,
+.pf-modal select {
+  width: 100%;
+  padding: 10px 12px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.12);
+
+  background: #fffaf3;
+  margin-bottom: 16px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.pf-modal input:focus,
+.pf-modal select:focus {
+  outline: none;
+  border-color: #6b8e4e;
+  box-shadow: 0 0 0 3px rgba(107,142,78,0.1);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-actions button {
+  flex: 1;
+  padding: 10px;
+
+  border-radius: 14px;
+  border: none;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.btn-light {
+  background: #eee;
+  color: #2b2623;
+}
+
+.btn-light:hover {
+  background: #ddd;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg,#6b8e4e,#8fae63);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(107,142,78,0.25);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg,#c0392b,#e74c3c);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(192,57,43,0.25);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .pf-modal-overlay {
+    align-items: flex-end;
+  }
+
+  .pf-modal {
+    border-radius: 28px 28px 0 0;
+    max-width: 100%;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .photos-viewport {
+    padding: 12px;
+  }
+
+  .photos-header {
+    margin-bottom: 16px;
+  }
+
+  .photos-header h1 {
+    font-size: 20px;
+  }
+
+  .photos-header p {
+    font-size: 13px;
+  }
+
+  .photos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .photos-tabs {
+    gap: 6px;
+  }
+
+  .photos-tab {
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+
+  .filter-fab {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .filter-fab i {
+    font-size: 14px;
+  }
+
+}
+
+
+/* =====================================================
+   PAGINATION - PRODUCTION READY
+===================================================== */
+
+.pagination-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+  padding: 20px 16px;
+}
+
+.pagination-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ===== PAGINATION BUTTONS ===== */
+
+.pagination-btn,
+.pagination-number {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  background: #fffaf3;
+  color: #2b2623;
+
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-btn:hover:not(.disabled),
+.pagination-number:hover:not(.active) {
+  background: #f3ece2;
+  border-color: #6b8e4e;
+  color: #6b8e4e;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== ACTIVE PAGE BUTTON ===== */
+
+.pagination-number.active {
+  background: linear-gradient(135deg, #6b8e4e, #8fae63);
+  color: #fff;
+  border-color: #6b8e4e;
+  box-shadow: 0 6px 16px rgba(107, 142, 78, 0.25);
+}
+
+/* ===== DISABLED STATE ===== */
+
+.pagination-btn.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.pagination-btn.disabled:hover {
+  background: #fffaf3;
+  border-color: rgba(0, 0, 0, 0.12);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== DOTS ===== */
+
+.pagination-dots {
+  color: #6f625c;
+  font-weight: 600;
+  padding: 0 4px;
+  font-size: 14px;
+}
+
+/* ===== PAGE INFO TEXT ===== */
+
+.pagination-info {
+  font-size: 12px;
+  color: #6f625c;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+
+/* ===== PREV/NEXT ICONS ===== */
+
+.pagination-prev i,
+.pagination-next i {
+  font-size: 16px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+  .pagination-wrapper {
+    gap: 6px;
+  }
+
+  .pagination-btn,
+  .pagination-number {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+
+  .pagination-info {
+    font-size: 11px;
+    margin-left: 8px;
+  }
+
+  .pagination-dots {
+    padding: 0 2px;
+  }
+}
+
+@media (min-width: 768px) {
+  .pagination-container {
+    margin: 50px 0;
+    padding: 24px 16px;
+  }
+
+  .pagination-info {
+    margin-left: 16px;
+  }
+}
+
+
+.actionbar-extra {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;  /* Icon size */
+  cursor: pointer;
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+  opacity: 0.85;
+  transition: all 0.2s ease;
+  margin-left: 8px;  /* Gap from close */
+}
+
+.actionbar-extra:hover {
+  background: rgba(255,255,255,0.22);
+  opacity: 1;
+}
+

@@ -1,0 +1,249 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0;">
+<meta name="format-detection" content="telephone=no" />
+
+<style>
+/* Reset styles */
+body {
+	margin: 0;
+	padding: 0;
+	min-width: 100%;
+	width: 100% !important;
+	height: 100% !important;
+}
+
+body, table, td, div, p, a {
+	-webkit-font-smoothing: antialiased;
+	text-size-adjust: 100%;
+	-ms-text-size-adjust: 100%;
+	-webkit-text-size-adjust: 100%;
+	line-height: 100%;
+}
+
+table, td {
+	mso-table-lspace: 0pt;
+	mso-table-rspace: 0pt;
+	border-collapse: collapse !important;
+	border-spacing: 0;
+}
+
+img {
+	border: 0;
+	line-height: 100%;
+	outline: none;
+	text-decoration: none;
+	-ms-interpolation-mode: bicubic;
+}
+
+#outlook a {
+	padding: 0;
+}
+
+.ReadMsgBody {
+	width: 100%;
+}
+
+.ExternalClass {
+	width: 100%;
+}
+
+.ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font,
+	.ExternalClass td, .ExternalClass div {
+	line-height: 100%;
+}
+
+.dividerLine {
+  height: 1px;
+  background-color: #e74c3c;
+  margin-top: 5px;
+}
+
+.dataField {
+  width: 70%;
+  float: right;
+}
+
+.warningBox {
+  background-color: #fff3cd;
+  border-left: 4px solid #ff9800;
+  padding: 15px;
+  margin: 15px 0;
+  color: #856404;
+}
+
+.infoBox {
+  background-color: #e8f4f8;
+  border-left: 4px solid #337ab7;
+  padding: 15px;
+  margin: 15px 0;
+  font-family: sans-serif;
+  font-size: 14px;
+  color: #333;
+}
+
+.infoRow {
+  margin: 8px 0;
+  line-height: 150%;
+}
+
+.infoLabel {
+  font-weight: bold;
+  color: #337ab7;
+  display: inline-block;
+  width: 140px;
+}
+
+.ctaButton {
+  display: inline-block;
+  background-color: #337ab7;
+  color: #fff;
+  padding: 12px 30px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-family: sans-serif;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.ctaButton:hover {
+  background-color: #2c5aa0;
+  text-decoration: none;
+}
+
+/* Rounded corners for advanced mail clients only */
+@media all and (min-width: 560px) {
+	.container {
+		border-radius: 8px;
+		-webkit-border-radius: 8px;
+		-moz-border-radius: 8px;
+		-khtml-border-radius: 8px;
+	}
+}
+
+/* Set color for auto links (addresses, dates, etc.) */
+a, a:hover {
+	color: #127DB3;
+}
+
+.footer a, .footer a:hover {
+	color: #999999;
+}
+</style>
+
+</head>
+
+<body topmargin="0" rightmargin="0" bottommargin="0" leftmargin="0"
+  marginwidth="0" marginheight="0" width="100%"
+  style="border-collapse: collapse; border-spacing: 0; margin: 0; padding: 0; width: 100%; height: 100%; background-color: #F0F0F0; color: #000000;"
+  bgcolor="#F0F0F0" text="#000000">
+
+  <table border="0" cellpadding="0" cellspacing="0" align="center"
+    bgcolor="#FFFFFF" width="660"
+    style="border-collapse: collapse; border-spacing: 0; padding: 0; max-width: 650px;">
+
+    <!-- HEADER -->
+    <tr>
+      <td valign="top"
+        style="padding: 10px 6.25%; background: #e74c3c; color: #fff; font-family: sans-serif;">
+        <img src="{{ logo_url }}" style="height: 50px;" />
+      </td>
+    </tr>
+
+    <tr>
+      <td
+        style="padding: 8px 6.25%; background: #e74c3c; color: #fff; font-family: sans-serif; font-size: 20px; font-weight: bold;">
+        ⚠️ Your Subscription Has Expired
+      </td>
+    </tr>
+
+    <tr>
+      <td style="padding: 10px 6.25%;">
+        <hr style="border: 0; border-top: 1px solid #E0E0E0;">
+      </td>
+    </tr>
+
+    <!-- BODY -->
+    <tr>
+      <td
+        style="padding: 10px 6.25%; font-size: 15px; line-height: 150%; font-family: sans-serif; color: #000;">
+
+        <p><b>Hello {{ email }},</b></p>
+
+        <p>
+          We wanted to let you know that your subscription for <b>{{ tenant_name }}</b> has expired as of <b>{{ expired_on }}</b>.
+        </p>
+
+        <!-- SUBSCRIPTION DETAILS SECTION -->
+        <p style="font-weight: bold; color: #e74c3c; font-size: 16px; margin-top: 20px;">
+          📋 Subscription Details
+        </p>
+
+        <div class="infoBox">
+          <div class="infoRow">
+            <span class="infoLabel">Account Email:</span>
+            <span>{{ email }}</span>
+          </div>
+          <div class="infoRow">
+            <span class="infoLabel">Tenant / Plan:</span>
+            <span>{{ tenant_name }} - {{ plan_name }}</span>
+          </div>
+          <div class="infoRow">
+            <span class="infoLabel">Expiration Date:</span>
+            <span>{{ expired_on }}</span>
+          </div>
+        </div>
+
+        <!-- WARNING SECTION -->
+        <div class="warningBox">
+          <p style="margin-top: 0; font-weight: bold;">⚠️ What Happens Next:</p>
+          <p style="margin-bottom: 0;">
+            Your access to {{ tenant_name }} features will be limited. To continue enjoying all features and protect your data, please renew your subscription as soon as possible.
+          </p>
+        </div>
+
+        <!-- CALL TO ACTION -->
+        <p style="text-align: center;">
+          <a href="{{ billing_url }}" class="ctaButton">Renew Subscription</a>
+        </p>
+
+        <!-- ADDITIONAL INFO SECTION -->
+        <p style="margin-top: 30px; font-weight: bold; color: #337ab7;">
+          💡 Need Help?
+        </p>
+
+        <p>
+          If you have any questions about renewing your subscription or need assistance, our support team is here to help. You can reach us at <b>support@evomomentsframe.com</b>.
+        </p>
+
+        <!-- FOOTER MESSAGE -->
+        <p style="margin-top: 30px; color: #666; font-size: 13px;">
+          Thank you for using {{ tenant_name }}. We hope to see you back soon!
+        </p>
+
+        <p style="margin-top: 20px;">
+          Regards,<br>
+          <b>{{ tenant_name }} Team</b>
+        </p>
+
+      </td>
+    </tr>
+
+    <!-- FOOTER -->
+    <tr>
+      <td style="padding: 20px 6.25%; background-color: #f8f9fa; font-size: 12px; color: #999999; font-family: sans-serif; text-align: center; border-top: 1px solid #E0E0E0;">
+        <p style="margin: 5px 0;">
+          © 2024 EvomomentsFrame. All rights reserved.
+        </p>
+        <p style="margin: 5px 0;">
+          <a href="{{ unsubscribe_url }}" style="color: #999999; text-decoration: none;">Unsubscribe</a> | 
+          <a href="{{ preferences_url }}" style="color: #999999; text-decoration: none;">Email Preferences</a>
+        </p>
+      </td>
+    </tr>
+
+  </table>
+</body>
+
+</html>

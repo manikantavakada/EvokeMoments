@@ -1,0 +1,183 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}Activation - EvomomentsFrame{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/website/sucess.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <!-- ================= CONFETTI CANVAS ================= -->
+    <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <div class="success-wrapper">
+        <!-- Success Header -->
+        <div class="success-header">
+            <div class="success-icon-main">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <h1 class="success-title">Account Activated Successfully!</h1>
+            <p class="success-subtitle">Your EvomomentsFrame account is ready to use</p>
+        </div>
+
+        <div class="container-success">
+            <!-- Left: Credentials Card -->
+            <div class="success-credentials-section">
+                <div class="credentials-card">
+                    <div class="credentials-header">
+                        <h3 class="credentials-title">Your Account Details</h3>
+                        <button class="btn-copy-all" onclick="copyAllCredentials()" title="Copy all credentials">
+                            <i class="bi bi-files"></i>
+                        </button>
+                    </div>
+
+                    <!-- Subdomain -->
+                    <div class="credential-item">
+                        <label class="credential-label">Subdomain (Your Portal)</label>
+                        <div class="credential-input-group">
+                            <input type="text" class="credential-input" id="subdomainInput" readonly>
+                            <button class="btn-copy-credential" onclick="copyCredential('subdomainInput')" title="Copy">
+                                <i class="bi bi-files"></i>
+                            </button>
+                        </div>
+                        <small class="credential-hint">https://<span id="subdomainDisplay">your-company</span>.evomomentsframe.io</small>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="credential-item">
+                        <label class="credential-label">Email Address</label>
+                        <div class="credential-input-group">
+                            <input type="text" class="credential-input" id="emailInput" readonly>
+                            <button class="btn-copy-credential" onclick="copyCredential('emailInput')" title="Copy">
+                                <i class="bi bi-files"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Password Note -->
+                    <div class="credential-item">
+                        <label class="credential-label">Password</label>
+                        <div class="password-note">
+                            <i class="bi bi-info-circle"></i>
+                            <span>A temporary password has been sent to your email. You can change it after first login.</span>
+                        </div>
+                    </div>
+
+                    <!-- Download Credentials -->
+                    <button class="btn btn-download-credentials" onclick="downloadCredentials()">
+                        <i class="bi bi-download"></i>
+                        Download Credentials
+                    </button>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary-success">
+                    <h6 class="summary-title-success">Order Summary</h6>
+                    <div class="summary-item-success">
+                        <span>Package</span>
+                        <span class="package-name" id="packageNameSuccess">-</span>
+                    </div>
+                    <div class="summary-item-success">
+                        <span>Amount</span>
+                        <span class="package-amount" id="packageAmountSuccess">-</span>
+                    </div>
+                    <div class="summary-item-success">
+                        <span>Status</span>
+                        <span class="status-badge">
+                            <i class="bi bi-check-circle-fill"></i>
+                            Paid
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Next Steps -->
+            <div class="success-steps-section">
+                <div class="next-steps-card">
+                    <h3 class="steps-title">What's Next?</h3>
+
+                    <!-- Step 1 -->
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h5 class="step-heading">Verify Your Email</h5>
+                            <p class="step-description">
+                                Check your inbox for a verification email. Click the link to verify your account.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h5 class="step-heading">Login to Dashboard</h5>
+                            <p class="step-description">
+                                Use your email and the temporary password sent to your inbox to access your dashboard.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h5 class="step-heading">Configure Your First Event</h5>
+                            <p class="step-description">
+                                Create your first event and upload photos. Start discovering photos using face matching!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h5 class="step-heading">Invite Attendees</h5>
+                            <p class="step-description">
+                                Share your event link with attendees so they can find their photos easily.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="success-actions">
+                        <a href="https://evomomentsframe.io/login" class="btn btn-login-success" target="_blank">
+                            <i class="bi bi-box-arrow-in-right"></i>
+                            Login to Dashboard
+                        </a>
+                        <a href="https://docs.evomomentsframe.io" class="btn btn-docs-success" target="_blank">
+                            <i class="bi bi-book"></i>
+                            View Documentation
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Support Card -->
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+                    <h5 class="support-title">Need Help?</h5>
+                    <p class="support-text">Our support team is here to help you get started.</p>
+                    <a href="mailto:support@evomomentsframe.io" class="support-link">
+                        contact support@evomomentsframe.io
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="success-footer">
+            <p class="footer-text">Thank you for choosing EvomomentsFrame. Welcome aboard! 🚀</p>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/website/sucess.js' %}"></script>
+{% endblock %}

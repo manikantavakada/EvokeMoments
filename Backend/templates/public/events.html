@@ -1,0 +1,34 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}Your Events | EvomomentsFrame{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/public/events.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="events-wrapper">
+
+  <!-- Header -->
+  <div class="events-header">
+    <h1>Your events</h1>
+    <p>Select an event to view your photos</p>
+  </div>
+
+  <!-- Divider -->
+  <div class="events-divider"></div>
+
+  <!-- Grid -->
+  <div class="events-grid" id="eventsGrid" role="grid">
+    <!-- Cards injected by JS -->
+  </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/public/events.js' %}"></script>
+{% endblock %}

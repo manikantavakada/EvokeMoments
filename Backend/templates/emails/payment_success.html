@@ -1,0 +1,203 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0;">
+<meta name="format-detection" content="telephone=no" />
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    min-width: 100%;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+body, table, td, div, p, a {
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+    line-height: 100%;
+}
+
+table, td {
+    mso-table-lspace: 0pt;
+    mso-table-rspace: 0pt;
+    border-collapse: collapse !important;
+    border-spacing: 0;
+}
+
+img {
+    border: 0;
+    line-height: 100%;
+    outline: none;
+    text-decoration: none;
+    -ms-interpolation-mode: bicubic;
+}
+
+#outlook a { padding: 0; }
+.ReadMsgBody { width: 100%; }
+.ExternalClass { width: 100%; }
+.ExternalClass, .ExternalClass p, .ExternalClass span,
+.ExternalClass font, .ExternalClass td, .ExternalClass div {
+    line-height: 100%;
+}
+
+@media all and (min-width: 560px) {
+    .container {
+        border-radius: 8px;
+        -webkit-border-radius: 8px;
+        -moz-border-radius: 8px;
+        -khtml-border-radius: 8px;
+    }
+}
+
+a, a:hover { color: #127DB3; }
+.footer a, .footer a:hover { color: #999999; }
+</style>
+</head>
+
+<body topmargin="0" rightmargin="0" bottommargin="0" leftmargin="0"
+  marginwidth="0" marginheight="0" width="100%"
+  style="border-collapse: collapse; border-spacing: 0; margin: 0; padding: 0;
+         width: 100%; height: 100%; background-color: #F0F0F0; color: #000000;"
+  bgcolor="#F0F0F0" text="#000000">
+
+  <table border="0" cellpadding="0" cellspacing="0" align="center"
+    bgcolor="#FFFFFF" width="660"
+    style="border-collapse: collapse; border-spacing: 0; padding: 0; max-width: 650px;">
+
+    <!-- HEADER: LOGO -->
+    <tr>
+      <td valign="top"
+        style="padding: 10px 6.25%; background: #337ab7; color: #fff; font-family: sans-serif;">
+        {% if logo_url %}
+          <img src="{{ logo_url }}" style="height: 50px;" alt="Logo" />
+        {% endif %}
+      </td>
+    </tr>
+
+    <!-- HEADER: TITLE -->
+    <tr>
+      <td
+        style="padding: 8px 6.25%; background: #337ab7; color: #fff;
+               font-family: sans-serif; font-size: 20px; font-weight: bold;">
+        Payment Successful ✓
+      </td>
+    </tr>
+
+    <!-- DIVIDER -->
+    <tr>
+      <td style="padding: 10px 6.25%;">
+        <hr style="border: 0; border-top: 1px solid #E0E0E0;">
+      </td>
+    </tr>
+
+    <!-- BODY -->
+    <tr>
+      <td
+        style="padding: 10px 6.25%; font-size: 15px; line-height: 150%;
+               font-family: sans-serif; color: #000;">
+
+        <p><b>Hi {{ tenant_name }},</b></p>
+
+        <p>
+          Thank you for your payment! Your subscription has been successfully processed.
+          Below are your payment details for your records.
+        </p>
+
+        <!-- PAYMENT DETAILS TABLE -->
+        <table width="100%" cellpadding="0" cellspacing="0" border="0"
+          style="margin: 20px 0; border: 1px solid #E0E0E0; border-radius: 4px;">
+
+          <tr style="background-color: #f7f7f7;">
+            <td style="padding: 10px 15px; font-family: sans-serif; font-size: 14px;
+                       color: #555; width: 40%; border-bottom: 1px solid #E0E0E0;">
+              <b>Plan</b>
+            </td>
+            <td style="padding: 10px 15px; font-family: sans-serif; font-size: 14px;
+                       color: #000; border-bottom: 1px solid #E0E0E0;">
+              {{ plan_name }}
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding: 10px 15px; font-family: sans-serif; font-size: 14px;
+                       color: #555; border-bottom: 1px solid #E0E0E0;">
+              <b>Amount Paid</b>
+            </td>
+            <td style="padding: 10px 15px; font-family: sans-serif; font-size: 14px;
+                       color: #000; border-bottom: 1px solid #E0E0E0;">
+              <b style="color: #00ad45;">{{ amount }} {{ currency }}</b>
+            </td>
+          </tr>
+
+          <tr style="background-color: #f7f7f7;">
+            <td style="padding: 10px 15px; font-family: sans-serif; font-size: 14px;
+                       color: #555; border-bottom: 1px solid #E0E0E0;">
+              <b>Payment ID</b>
+            </td>
+            <td style="padding: 10px 15px; font-family: sans-serif; font-size: 14px;
+                       color: #000; font-family: monospace; border-bottom: 1px solid #E0E0E0;">
+              {{ payment_id }}
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding: 10px 15px; font-family: sans-serif; font-size: 14px;
+                       color: #555;">
+              <b>Payment Gateway</b>
+            </td>
+            <td style="padding: 10px 15px; font-family: sans-serif; font-size: 14px;
+                       color: #000;">
+              {{ gateway }}
+            </td>
+          </tr>
+
+        </table>
+
+        <!-- CTA BUTTON -->
+        <br>
+        <div style="text-align: center;">
+          <a href="{{ billing_url }}"
+            style="background: #337ab7; color: #ffffff; padding: 15px 40px;
+                   text-decoration: none; font-size: 16px; display: inline-block;
+                   border-radius: 4px;">
+            View Billing Details
+          </a>
+        </div>
+        <br>
+
+        <p style="color: #555; font-size: 13px;">
+          If you have any questions about this payment, please contact our support team
+          and reference your Payment ID: <b>{{ payment_id }}</b>.
+        </p>
+
+      </td>
+    </tr>
+
+    <!-- DIVIDER -->
+    <tr>
+      <td style="padding: 0 6.25%;">
+        <hr style="border: 0; border-top: 1px solid #E0E0E0;">
+      </td>
+    </tr>
+
+    <!-- FOOTER -->
+    <tr>
+      <td class="footer"
+        style="padding: 15px 6.25%; font-family: sans-serif; font-size: 12px;
+               line-height: 150%; color: #999999; text-align: center;">
+        <p style="margin: 0;">
+          This is an automated email. Please do not reply directly to this message.
+        </p>
+        <p style="margin: 8px 0 0 0;">
+          &copy; {% now "Y" %} {{ tenant_name }}. All rights reserved.
+        </p>
+      </td>
+    </tr>
+
+  </table>
+</body>
+</html>

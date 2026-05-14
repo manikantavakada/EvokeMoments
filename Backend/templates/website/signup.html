@@ -1,0 +1,212 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}Complete Signup - EvomomentsFrame{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/website/signup.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <div class="signup-wrapper">
+        <div class="container-signup">
+            <!-- Left: Sidebar -->
+            <div class="signup-sidebar">
+                <!-- Progress Steps -->
+                <div class="progress-container-su">
+                    <h6 class="progress-title-su">Step 3 of 4</h6>
+                    
+                    <div class="progress-steps-su">
+                        <div class="progress-step-su completed">
+                            <div class="step-circle-su">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+                            <span class="step-label-su">Email</span>
+                        </div>
+
+                        <div class="progress-step-su completed">
+                            <div class="step-circle-su">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+                            <span class="step-label-su">Package</span>
+                        </div>
+
+                        <div class="progress-step-su active">
+                            <div class="step-circle-su">
+                                <span>3</span>
+                            </div>
+                            <span class="step-label-su">Signup</span>
+                        </div>
+
+                        <div class="progress-step-su">
+                            <div class="step-circle-su">
+                                <span>4</span>
+                            </div>
+                            <span class="step-label-su">Payment</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar-container-su">
+                        <div class="progress-bar-fill-su" style="width: 75%"></div>
+                    </div>
+                </div>
+
+                <!-- Package Info Card -->
+                <div class="package-info-card-su">
+                    <h6 class="package-info-title">Selected Package</h6>
+                    <h5 class="package-info-name" id="packageName">-</h5>
+                    <p class="package-info-price" id="packagePrice">-</p>
+                    
+                    <div class="package-info-features">
+                        <div class="info-feature">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span id="infoEvents">- Events</span>
+                        </div>
+                        <div class="info-feature">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span id="infoStorage">- GB Storage</span>
+                        </div>
+                        <div class="info-feature">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span id="infoPhotos">- Photos</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-edit-package-su" onclick="goBackToPackageSelection()">
+                        <i class="bi bi-pencil"></i>
+                        Edit Package
+                    </button>
+                </div>
+
+                <!-- Info Card -->
+                <div class="info-card-su">
+                    <div class="info-icon-su">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                    <h6>Your Account Details</h6>
+                    <p>Complete your profile information to activate your account.</p>
+                </div>
+            </div>
+
+            <!-- Right: Form -->
+            <div class="signup-form-section">
+                <div class="form-header-su">
+                    <h2 class="form-title-su">Complete Your Profile</h2>
+                    <p class="form-subtitle-su" id="formSubtitle">Fill in your details to get started</p>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state-su" id="loadingStateForm">
+                    <div class="spinner-border text-secondary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Loading your information...</p>
+                </div>
+
+                <!-- Signup Form -->
+                <form id="signupForm" class="signup-form" style="display: none;">
+                    <!-- Email Field (Read-only) -->
+                    <div class="form-group form-group-su">
+                        <label for="email" class="form-label-su">
+                            Email Address
+                            <span class="required-su">*</span>
+                        </label>
+                        <div class="input-wrapper-su">
+                            <i class="bi bi-envelope form-icon-su"></i>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-control-su" 
+                                placeholder="you@company.com"
+                                readonly
+                                required
+                            >
+                        </div>
+                        <small class="form-hint">This email is verified and cannot be changed</small>
+                    </div>
+
+                    <!-- Phone Field -->
+                    <div class="form-group form-group-su">
+                        <label for="phone" class="form-label-su">
+                            Phone Number
+                            <span class="required-su">*</span>
+                        </label>
+                        <div class="input-wrapper-su">
+                            <i class="bi bi-telephone form-icon-su"></i>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                class="form-control-su" 
+                                placeholder="+91 9876543210"
+                                required
+                            >
+                            <span class="field-feedback-su"></span>
+                        </div>
+                    </div>
+
+                    <!-- Company Name Field -->
+                    <div class="form-group form-group-su">
+                        <label for="companyName" class="form-label-su">
+                            Company Name
+                            <span class="required-su">*</span>
+                        </label>
+                        <div class="input-wrapper-su">
+                            <i class="bi bi-building form-icon-su"></i>
+                            <input 
+                                type="text" 
+                                id="companyName" 
+                                name="company_name" 
+                                class="form-control-su" 
+                                placeholder="Your Company Name"
+                                required
+                            >
+                            <span class="field-feedback-su"></span>
+                        </div>
+                    </div>
+
+                    <!-- Subdomain Field -->
+                    <div class="form-group form-group-su">
+                        <label for="subdomain" class="form-label-su">
+                            Subdomain
+                            <span class="required-su">*</span>
+                        </label>
+                        <div class="input-wrapper-su subdomain-wrapper">
+                            <i class="bi bi-globe form-icon-su"></i>
+                            <input 
+                                type="text" 
+                                id="subdomain" 
+                                name="subdomain" 
+                                class="form-control-su" 
+                                placeholder="your-company"
+                                required
+                            >
+                            <span class="subdomain-suffix">.evomomentsframe.io</span>
+                            <span class="field-feedback-su"></span>
+                        </div>
+                        <small class="form-hint">Your unique portal URL</small>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-signup-primary btn-lg w-100 rounded-3 mt-4">
+                        <span class="btn-text-su">Continue to Payment</span>
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+
+                    <!-- Back Link -->
+                    <div class="text-center mt-4">
+                        <a href="/mainadmin/package-selection/" class="link-back-su">Back to Package Selection</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/website/signup.js' %}"></script>
+{% endblock %}
